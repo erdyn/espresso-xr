@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://ox8smfnahvcm" path="res://hands/xr_camera_3d.gd" id="6_i4n1a"]
 [ext_resource type="Script" uid="uid://e0tg3ajyvad4" path="res://hands/hand.gd" id="7_2sspw"]
 [ext_resource type="Script" uid="uid://d0xs0fiumw65b" path="res://hands/portalifter_head.gd" id="7_a0joh"]
+[ext_resource type="Script" uid="uid://gfkxvnlax46e" path="res://hands/tamper.gd" id="8_a0joh"]
 [ext_resource type="Script" uid="uid://muj58x3jqroj" path="res://addons/hand_pose_detector/hand_pose_detector.gd" id="8_osuj2"]
 [ext_resource type="Resource" uid="uid://ckjd0xa2a240p" path="res://addons/hand_pose_detector/poses/standard_pose_set.tres" id="9_x7nt5"]
 [ext_resource type="Script" uid="uid://8qemx50ogm7m" path="res://addons/hand_pose_detector/hand_pose_controller.gd" id="10_g5fh6"]
@@ -29,9 +30,21 @@ albedo_color = Color(0.8627451, 0.5529412, 0.99607843, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ntsou"]
 albedo_color = Color(0.6523546, 0.41652486, 0.98180014, 1)
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_fa415"]
+height = 0.46087646
+radius = 0.18261719
+
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_34ygo"]
 height = 0.4214517
 radius = 0.022460938
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_7j0c7"]
+height = 0.0982666
+radius = 0.10253906
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_8sic0"]
+height = 0.12527466
+radius = 0.021484375
 
 [sub_resource type="Resource" id="Resource_ex01c"]
 script = ExtResource("13_da44y")
@@ -258,7 +271,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3963589, 0.2808963, -0.491
 text = "Godó HANDs"
 
 [node name="EspressoMachine2" type="CSGBox3D" parent="content" unique_id=102382183]
-transform = Transform3D(0.34289262, 0, 0, 0, 0.36567876, 0, 0, 0, 0.34285533, 0.9836042, 0.19049072, 0.46786657)
+transform = Transform3D(0.34289262, 0, 0, 0, 0.36567876, 0, 0, 0, 0.34285533, 0.750059, 0.19049072, 0.07754484)
 size = Vector3(1, 1.3809814, 1)
 material = SubResource("StandardMaterial3D_bnl8a")
 
@@ -274,21 +287,31 @@ material_override = ExtResource("6_2of5o")
 radius = 0.13623047
 height = 0.047729492
 
-[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="content/EspressoMachine2" unique_id=1240518483]
+[node name="GroupHead" type="CSGCylinder3D" parent="content/EspressoMachine2" unique_id=1240518483]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22680563, 0.24427354, 0.27698696)
 radius = 0.20458984
 height = 0.14013672
 material = SubResource("StandardMaterial3D_ntsou")
 
 [node name="PortalifterHead" type="CSGCylinder3D" parent="content/EspressoMachine2" unique_id=2078166120]
-transform = Transform3D(0.9998983, -0.013773173, 0.00368689, 0.013789691, 0.9998948, -0.004491957, -0.0036246208, 0.0045423517, 0.99998313, 0.23595995, 0.11014333, 0.30080968)
+transform = Transform3D(0.9998983, -0.013773173, 0.0036868902, 0.013789691, 0.9998947, -0.004491957, -0.0036246208, 0.0045423517, 0.99998313, 0.22840714, 0.103002906, 0.30077726)
 radius = 0.1328125
-height = 0.0949707
+height = 0.08068848
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="content/EspressoMachine2/PortalifterHead" unique_id=1120324577]
-transform = Transform3D(0.01433461, 0.03861831, 0.9991513, 0.99969286, -0.021377573, -0.013515678, 0.02083705, 0.999045, -0.0389114, 0.0063987225, -0.002848953, 0.21218991)
-radius = 0.048339844
-height = 0.38350677
+transform = Transform3D(0.014334611, 0.03861843, 0.9991513, 0.99969286, -0.021377567, -0.013515678, 0.02083705, 0.9990451, -0.038911395, 0.0052978992, -0.0022398233, 0.18372321)
+radius = 0.041992188
+height = 0.326519
+
+[node name="InsertArea" type="Area3D" parent="content/EspressoMachine2" unique_id=2025396169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2374661, -0.021643609, 0.2725989)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="content/EspressoMachine2/InsertArea" unique_id=1640337785]
+transform = Transform3D(1, 0, 0, 0, 0.253, 0, 0, 0, 1, 0, 0.11473706, 0)
+shape = SubResource("CylinderShape3D_fa415")
+
+[node name="LockPosition" type="Marker3D" parent="content/EspressoMachine2" unique_id=824482529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24214888, 0.097347856, 0.29833794)
 
 [node name="PortalifterHead" type="CSGCylinder3D" parent="content" unique_id=1740121274 node_paths=PackedStringArray("hand_detector", "hand")]
 transform = Transform3D(0.5061336, -0.007758443, 0.002030166, 0.0069801365, 0.56324184, -0.0024734717, -0.001834729, 0.0025587117, 0.5506353, -0.059660118, 0.07347367, -0.21584004)
@@ -309,6 +332,38 @@ height = 0.2553358
 [node name="CollisionShape3D" type="CollisionShape3D" parent="content/PortalifterHead/Area3D" unique_id=610782046]
 transform = Transform3D(-0.027894342, -0.025712261, 1.245977, -1.1114379, -0.009544615, -0.0317782, 0.014161971, -0.7996576, -0.039683174, 0.005144492, -0.0037648976, 0.108302206)
 shape = SubResource("CylinderShape3D_34ygo")
+
+[node name="Marker3D" type="Marker3D" parent="content/PortalifterHead" unique_id=556009208]
+transform = Transform3D(0.99999994, -2.3101165e-10, 0, -8.112693e-10, 1, 9.313226e-10, 0, -4.656613e-10, 1, 0.003, 0.156, -0.001)
+
+[node name="TampArea" type="Area3D" parent="content/PortalifterHead" unique_id=964022678]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="content/PortalifterHead/TampArea" unique_id=335144361]
+transform = Transform3D(0.99999523, 4.9112714e-11, -8.05594e-08, -3.9093356e-07, 1, 2.0675361e-07, 8.8475645e-09, -7.124618e-08, 1, -0.0008832887, 0.035403207, 0.000264287)
+shape = SubResource("CylinderShape3D_7j0c7")
+
+[node name="Tamper" type="CSGCylinder3D" parent="content" unique_id=1194404008 node_paths=PackedStringArray("hand_detector", "hand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0609428, 0.15618983, -0.21508397)
+radius = 0.022460938
+height = 0.14221191
+script = ExtResource("8_a0joh")
+hand_detector = NodePath("../../XROrigin3D/right/HandPoseDetector")
+hand = NodePath("../../XROrigin3D/right")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="content/Tamper" unique_id=297763625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07080805, 0)
+radius = 0.0489344
+
+[node name="CSGBox3D" type="CSGBox3D" parent="content/Tamper" unique_id=1146332196]
+transform = Transform3D(0.3563601, -2.0830505e-05, 7.054241e-05, 0.0003842154, 0.019361341, -0.00019159241, -0.00032628558, 4.8307902e-05, 0.07681881, 0.0018066764, -0.091036916, -0.0006102696)
+operation = 2
+size = Vector3(0.28514862, 3.084961, 1.4072571)
+
+[node name="Area3D" type="Area3D" parent="content/Tamper" unique_id=93113538]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="content/Tamper/Area3D" unique_id=1807376372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006210327, 0)
+shape = SubResource("CylinderShape3D_8sic0")
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
 
@@ -466,7 +521,9 @@ environment = SubResource("Environment_c4jos")
 [connection signal="value_changed" from="content/play" to="content/recieve_signals" method="_on_play_value_changed"]
 [connection signal="value_changed" from="content/on_off" to="content/recieve_signals" method="_on_button_1_value_changed"]
 [connection signal="value_changed" from="content/toggle" to="content/recieve_signals" method="_on_button_2_value_changed"]
+[connection signal="area_entered" from="content/EspressoMachine2/InsertArea" to="content/PortalifterHead" method="_on_insert_area_area_entered"]
 [connection signal="area_entered" from="content/PortalifterHead/Area3D" to="content/PortalifterHead" method="_on_area_3d_area_entered"]
+[connection signal="area_entered" from="content/PortalifterHead/TampArea" to="content/Tamper" method="_on_tamp_area_area_entered"]
 [connection signal="pose_ended" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_ended"]
 [connection signal="pose_started" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_started"]
 [connection signal="pose_ended" from="XROrigin3D/right/HandPoseDetector" to="XROrigin3D/right" method="_on_hand_pose_detector_pose_ended"]

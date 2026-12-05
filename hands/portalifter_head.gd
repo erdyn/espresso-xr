@@ -2,6 +2,7 @@ extends CSGCylinder3D
 
 @export var hand_detector: Node
 @export var hand: Node3D
+@onready var lock_position: Marker3D = $"../EspressoMachine2/LockPosition"
 
 var grabbed: bool = false
 var grab_offset: Transform3D
@@ -9,6 +10,7 @@ var grab_offset: Transform3D
 func _ready() -> void:
 	hand_detector.connect("pose_started", _on_pose_started)
 	hand_detector.connect("pose_ended", _on_pose_ended)
+
 
 func _process(_delta: float) -> void:
 	if grabbed:
@@ -25,3 +27,35 @@ func _on_pose_started(p_name: String) -> void:
 func _on_pose_ended(p_name: String) -> void:
 	if p_name.to_lower() == "fist":
 		grabbed = false
+		
+
+# Spin portafilter to lock in
+func lock_portafilter() -> void:
+	var lock_angle_tween = create_tween()
+	
+	lock_angle_tween.tween_property(
+		self,
+		"rotation_degrees:y",
+		rotation_degrees.y + 45.0,
+		1.0
+	)
+	
+func snap_to_lock() -> void:
+	
+	global_position = lock_position.global_position
+	
+	# Starting orientation 45 degrees left of marker
+	var lock_in_starting_orientation = lock_position.global_rotation_degrees
+	lock_in_starting_orientation.y -= 45.0
+	
+	# Rotate 45 degrees to the left
+	global_rotation_degrees = lock_in_starting_orientation
+
+# On entering the insertion area underneath the groundhead
+# lock in portafilter
+func _on_insert_area_area_entered(area: Area3D) -> void:
+	await get_tree().create_timer(1.0).timeout
+	grabbed = false
+	snap_to_lock()
+	await get_tree().create_timer(1)
+	lock_portafilter()
