@@ -42,10 +42,10 @@ func tamp() -> void:
 func _on_tamp_area_area_entered(area: Area3D) -> void:
 	if not grabbed:
 		return
-
+		
 	grabbed = false
-
-	await get_tree().create_timer(2.0).timeout
-
+	
+	# Position tamper properly for animation
+	await get_tree().create_timer(0.5).timeout
 	global_position = tamp_position.global_position
 	global_rotation = tamp_position.global_rotation

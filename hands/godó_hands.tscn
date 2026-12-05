@@ -46,6 +46,10 @@ radius = 0.10253906
 height = 0.12527466
 radius = 0.021484375
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qw3dn"]
+height = 0.028805543
+radius = 0.045410156
+
 [sub_resource type="Resource" id="Resource_ex01c"]
 script = ExtResource("13_da44y")
 metadata/_custom_type_script = "uid://cmyxeshkakwd8"
@@ -344,6 +348,7 @@ shape = SubResource("CylinderShape3D_7j0c7")
 
 [node name="Tamper" type="CSGCylinder3D" parent="content" unique_id=1194404008 node_paths=PackedStringArray("hand_detector", "hand")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0609428, 0.15618983, -0.21508397)
+use_collision = true
 radius = 0.022460938
 height = 0.14221191
 script = ExtResource("8_a0joh")
@@ -364,6 +369,10 @@ size = Vector3(0.28514862, 3.084961, 1.4072571)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="content/Tamper/Area3D" unique_id=1807376372]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006210327, 0)
 shape = SubResource("CylinderShape3D_8sic0")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="content/Tamper/Area3D" unique_id=621235229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.042594917, -9.918213e-05)
+shape = SubResource("CylinderShape3D_qw3dn")
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
 
