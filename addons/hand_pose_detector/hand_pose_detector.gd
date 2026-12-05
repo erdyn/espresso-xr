@@ -36,7 +36,6 @@ var _current_pose : HandPose
 
 # Current pose hold
 var _current_hold : float = 0.0
-
 # New hand pose
 var _new_pose : HandPose
 

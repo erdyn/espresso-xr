@@ -28,15 +28,45 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22680563, 0.24427354, 0.276
 radius = 0.20458984
 height = 0.14013672
 
-[node name="PortalifterHead" type="CSGCylinder3D" parent="." unique_id=1599939291]
-transform = Transform3D(0.9998983, -0.013773173, 0.00368689, 0.013789691, 0.9998948, -0.004491957, -0.0036246208, 0.0045423517, 0.99998313, 0.23595995, 0.30063406, 0.30080968)
+[node name="PortalifterHead" type="CSGCylinder3D" parent="EspressoMachine" unique_id=1599939291]
+transform = Transform3D(0.9998983, -0.013773173, 0.00368689, 0.013789691, 0.9998948, -0.004491957, -0.0036246208, 0.0045423517, 0.99998313, 0.23595995, 0.11014333, 0.30080968)
 radius = 0.1328125
 height = 0.0949707
 
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="PortalifterHead" unique_id=571085978]
-transform = Transform3D(0.014334542, 0.038618155, 0.9991513, 0.99968785, -0.021377485, -0.013515678, 0.020837039, 0.999045, -0.0389114, 0.00017425418, -0.31878173, 0.16566694)
-radius = 0.06298828
-height = 0.28752136
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="EspressoMachine/PortalifterHead" unique_id=571085978]
+transform = Transform3D(0.01433461, 0.03861831, 0.9991513, 0.99969286, -0.021377573, -0.013515678, 0.02083705, 0.999045, -0.0389114, 0.0063987225, -0.002848953, 0.21218991)
+radius = 0.048339844
+height = 0.38350677
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=265216018]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2576518, 1.4690087)
+
+[node name="EspressoMachine2" type="CSGBox3D" parent="." unique_id=1307069322]
+transform = Transform3D(0.34289262, 0, 0, 0, 0.36567876, 0, 0, 0, 0.34285533, 1.2261443, 0.19049072, 0)
+size = Vector3(1, 1.3809814, 1)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="EspressoMachine2" unique_id=1285696207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008173108, -0.116918445, 0.26564538)
+operation = 2
+size = Vector3(1.152832, 0.84680176, 0.56152344)
+
+[node name="PressureGuage" type="CSGCylinder3D" parent="EspressoMachine2" unique_id=1458192778]
+transform = Transform3D(0.999878, -0.015587578, 0.0009590219, 0.0010300949, 0.004552371, -0.9999893, 0.015583037, 0.9998682, 0.0045678555, -0.0050550103, 0.5203455, 0.49616396)
+material_override = ExtResource("1_44yqj")
+radius = 0.13623047
+height = 0.047729492
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="EspressoMachine2" unique_id=2018326027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22680563, 0.24427354, 0.27698696)
+radius = 0.20458984
+height = 0.14013672
+
+[node name="PortalifterHead" type="CSGCylinder3D" parent="EspressoMachine2" unique_id=1028237736]
+transform = Transform3D(0.9998983, -0.013773173, 0.00368689, 0.013789691, 0.9998948, -0.004491957, -0.0036246208, 0.0045423517, 0.99998313, 0.23595995, 0.11014333, 0.30080968)
+radius = 0.1328125
+height = 0.0949707
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="EspressoMachine2/PortalifterHead" unique_id=896948468]
+transform = Transform3D(0.01433461, 0.03861831, 0.9991513, 0.99969286, -0.021377573, -0.013515678, 0.02083705, 0.999045, -0.0389114, 0.0063987225, -0.002848953, 0.21218991)
+radius = 0.048339844
+height = 0.38350677
