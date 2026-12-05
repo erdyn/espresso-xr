@@ -30,8 +30,8 @@ albedo_color = Color(0.8627451, 0.5529412, 0.99607843, 1)
 albedo_color = Color(0.6523546, 0.41652486, 0.98180014, 1)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_34ygo"]
-height = 0.44732857
-radius = 0.046875
+height = 0.4214517
+radius = 0.022460938
 
 [sub_resource type="Resource" id="Resource_ex01c"]
 script = ExtResource("13_da44y")
@@ -258,7 +258,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3963589, 0.2808963, -0.491
 text = "Godó HANDs"
 
 [node name="EspressoMachine2" type="CSGBox3D" parent="content" unique_id=102382183]
-transform = Transform3D(0.34289262, 0, 0, 0, 0.36567876, 0, 0, 0, 0.34285533, 0.9836042, 0.19049072, -0.43614295)
+transform = Transform3D(0.34289262, 0, 0, 0, 0.36567876, 0, 0, 0, 0.34285533, 0.9836042, 0.19049072, 0.46786657)
 size = Vector3(1, 1.3809814, 1)
 material = SubResource("StandardMaterial3D_bnl8a")
 
@@ -291,23 +291,23 @@ radius = 0.048339844
 height = 0.38350677
 
 [node name="PortalifterHead" type="CSGCylinder3D" parent="content" unique_id=1740121274 node_paths=PackedStringArray("hand_detector", "hand")]
-transform = Transform3D(0.5446049, -0.007754818, 0.00228718, 0.007510697, 0.5629787, -0.002786607, -0.0019741869, 0.0025575163, 0.6203443, -0.4432758, -0.033477858, -0.3843726)
+transform = Transform3D(0.5061336, -0.007758443, 0.002030166, 0.0069801365, 0.56324184, -0.0024734717, -0.001834729, 0.0025587117, 0.5506353, -0.059660118, 0.07347367, -0.21584004)
 use_collision = true
-radius = 0.11279297
-height = 0.0949707
+radius = 0.096191406
+height = 0.085754395
 script = ExtResource("7_a0joh")
 hand_detector = NodePath("../../XROrigin3D/right/HandPoseDetector")
 hand = NodePath("../../XROrigin3D/right")
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="content/PortalifterHead" unique_id=1805868335]
-transform = Transform3D(0.014334536, 0.038618073, 0.99914366, 0.9996926, -0.021377541, -0.013515562, 0.020836925, 0.9990384, -0.038911197, 0.005496338, -0.0023494288, 0.1888453)
-radius = 0.048339844
-height = 0.33677292
+transform = Transform3D(0.0143345455, 0.038617972, 0.9991336, 0.9996997, -0.021377737, -0.0135154575, 0.020837199, 0.9990461, -0.038911313, 0.003923863, -0.0014789477, 0.14816618)
+radius = 0.033203125
+height = 0.2553358
 
 [node name="Area3D" type="Area3D" parent="content/PortalifterHead" unique_id=232154862]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="content/PortalifterHead/Area3D" unique_id=610782046]
-transform = Transform3D(-0.025088223, -0.03213565, 0.9991754, -0.99962276, -0.0119290035, -0.025483428, 0.012737202, -0.99942625, -0.031822603, 0.005559221, -0.015262634, 0.1268521)
+transform = Transform3D(-0.027894342, -0.025712261, 1.245977, -1.1114379, -0.009544615, -0.0317782, 0.014161971, -0.7996576, -0.039683174, 0.005144492, -0.0037648976, 0.108302206)
 shape = SubResource("CylinderShape3D_34ygo")
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
