@@ -3,6 +3,8 @@ extends CSGCylinder3D
 @export var hand_detector: Node
 @export var hand: Node3D
 @onready var lock_position: Marker3D = $"../EspressoMachine2/LockPosition"
+@onready var grind_position: Marker3D = $"../EspressoMachine2/Grinder/portalifterHolderSpace/GrindPosition"
+@onready var instruction = $"../../XROrigin3D/XRCamera3D/InstructionsLabel"
 
 enum CoffeeState {
 	EMPTY,
@@ -78,4 +80,10 @@ func _on_insert_area_area_entered(area: Area3D) -> void:
 		await get_tree().create_timer(1)
 		lock_portafilter()
 	else:
-		print("Tamp coffee grinds first")
+		instruction.show_instruction("Tamp coffee grinds first")
+
+
+func _on_grind_area_area_entered(area: Area3D) -> void:
+	grabbed = false
+	global_position = grind_position.global_position
+	global_rotation_degrees = grind_position.global_rotation_degrees

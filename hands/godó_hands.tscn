@@ -12,8 +12,10 @@
 [ext_resource type="Script" uid="uid://gfkxvnlax46e" path="res://hands/tamper.gd" id="8_a0joh"]
 [ext_resource type="Script" uid="uid://muj58x3jqroj" path="res://addons/hand_pose_detector/hand_pose_detector.gd" id="8_osuj2"]
 [ext_resource type="Resource" uid="uid://ckjd0xa2a240p" path="res://addons/hand_pose_detector/poses/standard_pose_set.tres" id="9_x7nt5"]
+[ext_resource type="FontFile" uid="uid://bt6meexndyuil" path="res://examples_dd3d/Roboto-Bold.ttf" id="10_7x46j"]
 [ext_resource type="Script" uid="uid://8qemx50ogm7m" path="res://addons/hand_pose_detector/hand_pose_controller.gd" id="10_g5fh6"]
 [ext_resource type="Script" uid="uid://by434t17106ou" path="res://addons/hand_pose_detector/hand_pose_action.gd" id="11_cvdvv"]
+[ext_resource type="Script" uid="uid://ekbqoqfaf73f" path="res://hands/instructions_label.gd" id="11_rno2n"]
 [ext_resource type="Script" uid="uid://cmyxeshkakwd8" path="res://addons/hand_pose_detector/hand_pose_action_map.gd" id="13_da44y"]
 [ext_resource type="PackedScene" uid="uid://dbs8uvn01ach8" path="res://addons/hand_pose_detector/hands/LeftHandHumanoid.gltf" id="14_180pi"]
 [ext_resource type="PackedScene" uid="uid://cend6ikv2su2t" path="res://hands/tip.tscn" id="15_3gry1"]
@@ -33,6 +35,9 @@ albedo_color = Color(0.6523546, 0.41652486, 0.98180014, 1)
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_fa415"]
 height = 0.46087646
 radius = 0.18261719
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5j14c"]
+size = Vector3(1, 1, 2.0946045)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_34ygo"]
 height = 0.4214517
@@ -217,18 +222,22 @@ ambient_light_color = Color(1, 1, 1, 1)
 
 [node name="record" parent="content" unique_id=1603534657 instance=ExtResource("1_246bf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59329855, 0.38707995, -0.49527264)
+visible = false
 behavior = 1
 
 [node name="label7" parent="content" unique_id=1033122597 instance=ExtResource("2_2of5o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59707594, 0.30735976, -0.49527264)
+visible = false
 text = "RECORD"
 horizontal_alignment = 1
 
 [node name="play" parent="content" unique_id=819150630 instance=ExtResource("1_246bf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74835205, 0.38707995, -0.49527264)
+visible = false
 
 [node name="label8" parent="content" unique_id=661259583 instance=ExtResource("2_2of5o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75212944, 0.30735976, -0.49527264)
+visible = false
 text = "PLAY"
 horizontal_alignment = 1
 
@@ -239,39 +248,48 @@ script = ExtResource("3_a0joh")
 
 [node name="analog" parent="content" unique_id=161052755 instance=ExtResource("4_7x46j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23705852, -0.0046572834, -0.49118236)
+visible = false
 
 [node name="godot_plushy" parent="content" unique_id=1896223643 instance=ExtResource("5_rno2n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019337118, 0.19271566, -0.49581215)
+visible = false
 
 [node name="on_off" parent="content" unique_id=1119412009 instance=ExtResource("1_246bf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35073173, 0, -0.48942775)
+visible = false
 
 [node name="toggle" parent="content" unique_id=393092532 instance=ExtResource("1_246bf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.026131094, 0, -0.48065484)
+visible = false
 behavior = 1
 
 [node name="label" parent="content" unique_id=427717679 instance=ExtResource("2_2of5o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35123777, -0.052661713, -0.49143922)
+visible = false
 text = "Godó HANDs"
 horizontal_alignment = 1
 
 [node name="label4" parent="content" unique_id=258155036 instance=ExtResource("2_2of5o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35123777, 0.06802264, -0.49143922)
+visible = false
 text = "ON/OFF"
 horizontal_alignment = 1
 
 [node name="label5" parent="content" unique_id=514401683 instance=ExtResource("2_2of5o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019355774, 0.06802264, -0.49143922)
+visible = false
 text = "TOGGLE"
 horizontal_alignment = 1
 
 [node name="label2" parent="content" unique_id=1649182291 instance=ExtResource("2_2of5o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.026083082, -0.05301775, -0.4913038)
+visible = false
 text = "Godó HANDs"
 horizontal_alignment = 1
 
 [node name="label3" parent="content" unique_id=989036658 instance=ExtResource("2_2of5o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3963589, 0.2808963, -0.49108338)
+visible = false
 text = "Godó HANDs"
 
 [node name="EspressoMachine2" type="CSGBox3D" parent="content" unique_id=102382183]
@@ -279,8 +297,8 @@ transform = Transform3D(0.34289262, 0, 0, 0, 0.36567876, 0, 0, 0, 0.34285533, 0.
 size = Vector3(1, 1.3809814, 1)
 material = SubResource("StandardMaterial3D_bnl8a")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="content/EspressoMachine2" unique_id=2047310333]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008173108, -0.116918445, 0.26564538)
+[node name="emtpySpace" type="CSGBox3D" parent="content/EspressoMachine2" unique_id=2047310333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008173227, -0.116918445, 0.26564538)
 operation = 2
 size = Vector3(1.152832, 0.84680176, 0.56152344)
 material = SubResource("StandardMaterial3D_2habq")
@@ -299,6 +317,7 @@ material = SubResource("StandardMaterial3D_ntsou")
 
 [node name="PortalifterHead" type="CSGCylinder3D" parent="content/EspressoMachine2" unique_id=2078166120]
 transform = Transform3D(0.9998983, -0.013773173, 0.0036868902, 0.013789691, 0.9998947, -0.004491957, -0.0036246208, 0.0045423517, 0.99998313, 0.22840714, 0.103002906, 0.30077726)
+visible = false
 radius = 0.1328125
 height = 0.08068848
 
@@ -316,6 +335,27 @@ shape = SubResource("CylinderShape3D_fa415")
 
 [node name="LockPosition" type="Marker3D" parent="content/EspressoMachine2" unique_id=824482529]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24214888, 0.097347856, 0.29833794)
+
+[node name="Grinder" type="CSGBox3D" parent="content/EspressoMachine2" unique_id=902485020]
+transform = Transform3D(0.9999543, 0, 0.009575517, -4.111561e-06, 0.9999999, 0.00042936293, -0.009575516, -0.0004293827, 0.99995416, -0.27753758, 0.2453872, 0.23133826)
+size = Vector3(0.24676514, 0.115753174, 0.28778076)
+
+[node name="portalifterHolder" type="CSGBox3D" parent="content/EspressoMachine2/Grinder" unique_id=1358702063]
+transform = Transform3D(1, 0, 9.313226e-10, 4.3201e-11, 1.0000001, 0, -2.4680048e-07, -5.820766e-11, 0.99999994, 0.0028465986, -0.213552, -0.035078496)
+size = Vector3(0.33436736, 0.2, 0.44296876)
+
+[node name="portalifterHolderSpace" type="CSGBox3D" parent="content/EspressoMachine2/Grinder" unique_id=1792221943]
+transform = Transform3D(1, 0, 9.313226e-10, 7.867129e-11, 1.0000001, 0, -4.917383e-07, -5.820766e-11, 0.99999994, 0.0071673393, -0.18446279, -0.035057425)
+operation = 2
+size = Vector3(0.27492386, 0.16071777, 0.44296876)
+
+[node name="GrindPosition" type="Marker3D" parent="content/EspressoMachine2/Grinder/portalifterHolderSpace" unique_id=1720120702]
+
+[node name="GrindArea" type="Area3D" parent="content/EspressoMachine2/Grinder/portalifterHolderSpace" unique_id=854029234]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="content/EspressoMachine2/Grinder/portalifterHolderSpace/GrindArea" unique_id=1121691819]
+transform = Transform3D(0.20000003, -6.082246e-12, 0, 0, 0.2, -1.4551915e-11, 3.4924597e-10, 7.275958e-12, 0.2, 0, -4.7683716e-07, 0.10946047)
+shape = SubResource("BoxShape3D_5j14c")
 
 [node name="PortalifterHead" type="CSGCylinder3D" parent="content" unique_id=1740121274 node_paths=PackedStringArray("hand_detector", "hand")]
 transform = Transform3D(0.5061336, -0.007758443, 0.002030166, 0.0069801365, 0.56324184, -0.0024734717, -0.001834729, 0.0025587117, 0.5506353, -0.059660118, 0.07347367, -0.21584004)
@@ -361,6 +401,7 @@ radius = 0.0489344
 
 [node name="CSGBox3D" type="CSGBox3D" parent="content/Tamper" unique_id=1146332196]
 transform = Transform3D(0.3563601, -2.0830505e-05, 7.054241e-05, 0.0003842154, 0.019361341, -0.00019159241, -0.00032628558, 4.8307902e-05, 0.07681881, 0.0018066764, -0.091036916, -0.0006102696)
+visible = false
 operation = 2
 size = Vector3(0.28514862, 3.084961, 1.4072571)
 
@@ -374,6 +415,14 @@ shape = SubResource("CylinderShape3D_8sic0")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.042594917, -9.918213e-05)
 shape = SubResource("CylinderShape3D_qw3dn")
 
+[node name="EspressoInstructions" type="Label3D" parent="content" unique_id=35588887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5089728, 1.0432028, -1.6582298)
+text = "Step one: Retrieve coffee grinds
+Step two: Tamp coffee grinds
+Step three: Extract coffee
+"
+horizontal_alignment = 0
+
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
 
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1130441161 node_paths=PackedStringArray("spawn_in_front")]
@@ -384,6 +433,15 @@ spawn_in_front = NodePath("../../content")
 
 [node name="AudioListener3D" type="AudioListener3D" parent="XROrigin3D/XRCamera3D" unique_id=2071563029]
 current = true
+
+[node name="InstructionsLabel" type="Label3D" parent="XROrigin3D/XRCamera3D" unique_id=1884294427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17951334, 0.1527754, -1.0851972)
+visible = false
+billboard = 2
+text = "Hello Text"
+font = ExtResource("10_7x46j")
+font_size = 22
+script = ExtResource("11_rno2n")
 
 [node name="left" type="XRNode3D" parent="XROrigin3D" unique_id=857214756]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28372958, 0.03631089, 0)
@@ -531,6 +589,7 @@ environment = SubResource("Environment_c4jos")
 [connection signal="value_changed" from="content/on_off" to="content/recieve_signals" method="_on_button_1_value_changed"]
 [connection signal="value_changed" from="content/toggle" to="content/recieve_signals" method="_on_button_2_value_changed"]
 [connection signal="area_entered" from="content/EspressoMachine2/InsertArea" to="content/PortalifterHead" method="_on_insert_area_area_entered"]
+[connection signal="area_entered" from="content/EspressoMachine2/Grinder/portalifterHolderSpace/GrindArea" to="content/PortalifterHead" method="_on_grind_area_area_entered"]
 [connection signal="area_entered" from="content/PortalifterHead/Area3D" to="content/PortalifterHead" method="_on_area_3d_area_entered"]
 [connection signal="area_entered" from="content/PortalifterHead/TampArea" to="content/Tamper" method="_on_tamp_area_area_entered"]
 [connection signal="pose_ended" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_ended"]

@@ -4,6 +4,8 @@ extends CSGCylinder3D
 @export var hand: Node
 @onready var tamp_position: Marker3D = $"../PortalifterHead/Marker3D"
 @onready var portafilter = $"../PortalifterHead"
+@onready var instruction = $"../../XROrigin3D/XRCamera3D/InstructionsLabel"
+
 
 var grabbed: bool = false
 var grab_offset: Transform3D
@@ -42,14 +44,15 @@ func tamp() -> void:
 func _on_tamp_area_area_entered(area: Area3D) -> void:
 	if not grabbed:
 		return
-		
-	grabbed = false
 	
 	if portafilter.can_tamp():
+		grabbed = false
 		# Position tamper properly for animation
 		await get_tree().create_timer(0.5).timeout
 		global_position = tamp_position.global_position
 		global_rotation = tamp_position.global_rotation
 		portafilter.set_tamped()
+	elif portafilter.can_lock():
+		instruction.show_instruction("Already tamped. Extract coffee")
 	else:
-		print("Add coffee grounds before tamping")
+		instruction.show_instruction("Add coffee grounds before tamping")
