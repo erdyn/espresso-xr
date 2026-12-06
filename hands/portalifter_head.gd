@@ -8,7 +8,6 @@ extends CSGCylinder3D
 @onready var loose_grinds = $LooseGrinds
 @onready var tamped_grinds = $TampedGrinds
 
-
 enum CoffeeState {
 	EMPTY,
 	GROUND,
@@ -17,7 +16,7 @@ enum CoffeeState {
 	EXTRACTED
 }
 
-var coffee_state: CoffeeState = CoffeeState.EMPTY
+var coffee_state: CoffeeState
 
 var grabbed: bool = false
 var grab_offset: Transform3D
@@ -26,6 +25,7 @@ var grab_offset: Transform3D
 func _ready() -> void:
 	hand_detector.connect("pose_started", _on_pose_started)
 	hand_detector.connect("pose_ended", _on_pose_ended)
+	set_coffee_state(CoffeeState.EMPTY)
 
 # Move portafilter with grip
 func _process(_delta: float) -> void:
@@ -46,7 +46,7 @@ func _on_pose_ended(p_name: String) -> void:
 	if p_name.to_lower() == "fist":
 		grabbed = false
 
-func is_empty() -> bool:
+func is_filter_empty() -> bool:
 	return coffee_state == CoffeeState.EMPTY
 	
 func is_ground() -> bool:
@@ -93,12 +93,12 @@ func _on_insert_area_area_entered(area: Area3D) -> void:
 	if is_tamped():
 		lock_portafilter()
 		set_locked()
-	else:
+	elif is_filter_empty() or is_ground():
 		instruction.show_instruction("Tamp coffee grinds first")
 
 
 func _on_grind_area_area_entered(area: Area3D) -> void:
-	if is_empty():
+	if is_filter_empty():
 		grabbed = false
 		global_position = grind_position.global_position
 		global_rotation_degrees = grind_position.global_rotation_degrees
