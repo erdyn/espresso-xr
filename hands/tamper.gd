@@ -38,21 +38,23 @@ func _on_pose_ended(p_name: String) -> void:
 		grabbed = false
 		
 func tamp() -> void:
-	pass
+	grabbed = false
+	# Position tamper properly for animation
+	await get_tree().create_timer(0.5).timeout
+	global_position = tamp_position.global_position
+	global_rotation = tamp_position.global_rotation
+	
+	portafilter.set_tamped()
 
-
+# User puts tamper on portafilter head
 func _on_tamp_area_area_entered(area: Area3D) -> void:
 	if not grabbed:
 		return
 	
-	if portafilter.can_tamp():
-		grabbed = false
-		# Position tamper properly for animation
-		await get_tree().create_timer(0.5).timeout
-		global_position = tamp_position.global_position
-		global_rotation = tamp_position.global_rotation
-		portafilter.set_tamped()
-	elif portafilter.can_lock():
+	# If coffee grinds are on portafilter
+	if portafilter.is_ground():
+		tamp()
+	elif portafilter.is_tamped():
 		instruction.show_instruction("Already tamped. Extract coffee")
 	else:
 		instruction.show_instruction("Add coffee grounds before tamping")

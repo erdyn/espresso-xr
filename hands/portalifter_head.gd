@@ -5,8 +5,8 @@ extends CSGCylinder3D
 @onready var lock_position: Marker3D = $"../EspressoMachine2/LockPosition"
 @onready var grind_position: Marker3D = $"../EspressoMachine2/Grinder/portalifterHolderSpace/GrindPosition"
 @onready var instruction = $"../../XROrigin3D/XRCamera3D/InstructionsLabel"
-@onready var coffee_grinds = $LooseGrinds
-@onready var loose_grinds = $TampedGrinds
+@onready var loose_grinds = $LooseGrinds
+@onready var tamped_grinds = $TampedGrinds
 
 
 enum CoffeeState {
@@ -16,20 +16,23 @@ enum CoffeeState {
 	LOCKED,
 	EXTRACTED
 }
-var coffee_state: CoffeeState = CoffeeState.GROUND
+
+var coffee_state: CoffeeState = CoffeeState.EMPTY
 
 var grabbed: bool = false
 var grab_offset: Transform3D
 
+# Detect grab with hand pose
 func _ready() -> void:
 	hand_detector.connect("pose_started", _on_pose_started)
 	hand_detector.connect("pose_ended", _on_pose_ended)
 
-
+# Move portafilter with grip
 func _process(_delta: float) -> void:
 	if grabbed:
 		global_transform = hand.global_transform * grab_offset
 
+# Grab with fist pose
 func _on_pose_started(p_name: String) -> void:
 	if p_name.to_lower() == "fist" and not grabbed:
 		for area in $Area3D.get_overlapping_areas():
@@ -38,21 +41,35 @@ func _on_pose_started(p_name: String) -> void:
 				grabbed = true
 				break
 
+# Ungrab
 func _on_pose_ended(p_name: String) -> void:
 	if p_name.to_lower() == "fist":
 		grabbed = false
-		
-func can_tamp() -> bool:
+
+func is_empty() -> bool:
+	return coffee_state == CoffeeState.EMPTY
+	
+func is_ground() -> bool:
 	return coffee_state == CoffeeState.GROUND
 
-func can_lock() -> bool:
+func is_tamped() -> bool:
 	return coffee_state == CoffeeState.TAMPED
 
 func set_tamped() -> void:
-	coffee_state = CoffeeState.TAMPED
+	set_coffee_state(CoffeeState.TAMPED)
+
+func set_ground() -> void:
+	set_coffee_state(CoffeeState.GROUND)
+	
+func set_locked() -> void:
+	set_coffee_state(CoffeeState.LOCKED)
 
 # Spin portafilter to lock in
 func lock_portafilter() -> void:
+	grabbed = false
+	position_portafilter_to_lock()
+	await get_tree().create_timer(1.0).timeout
+	
 	var lock_angle_tween = create_tween()
 	
 	lock_angle_tween.tween_property(
@@ -62,32 +79,49 @@ func lock_portafilter() -> void:
 		1.0
 	)
 	
-func snap_to_lock() -> void:
 	
-	global_position = lock_position.global_position
-	
+func position_portafilter_to_lock() -> void:
 	# Starting orientation 45 degrees left of marker
 	var lock_in_starting_orientation = lock_position.global_rotation_degrees
 	lock_in_starting_orientation.y -= 45.0
 	
-	# Rotate 45 degrees to the left
+	global_position = lock_position.global_position
 	global_rotation_degrees = lock_in_starting_orientation
 
 # On entering the insertion area underneath the groundhead
-# lock in portafilter
 func _on_insert_area_area_entered(area: Area3D) -> void:
-	if can_lock():
-		await get_tree().create_timer(1.0).timeout
-		grabbed = false
-		snap_to_lock()
-		await get_tree().create_timer(1)
+	if is_tamped():
 		lock_portafilter()
+		set_locked()
 	else:
 		instruction.show_instruction("Tamp coffee grinds first")
 
 
 func _on_grind_area_area_entered(area: Area3D) -> void:
-	grabbed = false
-	coffee_grinds.show()
-	global_position = grind_position.global_position
-	global_rotation_degrees = grind_position.global_rotation_degrees
+	if is_empty():
+		grabbed = false
+		global_position = grind_position.global_position
+		global_rotation_degrees = grind_position.global_rotation_degrees
+		
+		# need to implement coffee grinds on grinder
+		await get_tree().create_timer(1.0).timeout
+		set_ground()
+
+# Match appearance to coffee state
+func update_appearance() -> void:
+	match coffee_state:
+		CoffeeState.EMPTY:
+			loose_grinds.hide()
+			tamped_grinds.hide()
+
+		CoffeeState.GROUND:
+			loose_grinds.show()
+			tamped_grinds.hide()
+
+		CoffeeState.TAMPED, CoffeeState.LOCKED, CoffeeState.EXTRACTED:
+			loose_grinds.hide()
+			tamped_grinds.show()
+
+func set_coffee_state(new_state: CoffeeState) -> void:
+	coffee_state = new_state
+	update_appearance()
