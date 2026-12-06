@@ -5,6 +5,9 @@ extends CSGCylinder3D
 @onready var lock_position: Marker3D = $"../EspressoMachine2/LockPosition"
 @onready var grind_position: Marker3D = $"../EspressoMachine2/Grinder/portalifterHolderSpace/GrindPosition"
 @onready var instruction = $"../../XROrigin3D/XRCamera3D/InstructionsLabel"
+@onready var coffee_grinds = $LooseGrinds
+@onready var loose_grinds = $TampedGrinds
+
 
 enum CoffeeState {
 	EMPTY,
@@ -85,5 +88,6 @@ func _on_insert_area_area_entered(area: Area3D) -> void:
 
 func _on_grind_area_area_entered(area: Area3D) -> void:
 	grabbed = false
+	coffee_grinds.show()
 	global_position = grind_position.global_position
 	global_rotation_degrees = grind_position.global_rotation_degrees
