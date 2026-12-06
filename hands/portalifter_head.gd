@@ -4,6 +4,15 @@ extends CSGCylinder3D
 @export var hand: Node3D
 @onready var lock_position: Marker3D = $"../EspressoMachine2/LockPosition"
 
+enum CoffeeState {
+	EMPTY,
+	GROUND,
+	TAMPED,
+	LOCKED,
+	EXTRACTED
+}
+var coffee_state: CoffeeState = CoffeeState.GROUND
+
 var grabbed: bool = false
 var grab_offset: Transform3D
 
@@ -28,6 +37,14 @@ func _on_pose_ended(p_name: String) -> void:
 	if p_name.to_lower() == "fist":
 		grabbed = false
 		
+func can_tamp() -> bool:
+	return coffee_state == CoffeeState.GROUND
+
+func can_lock() -> bool:
+	return coffee_state == CoffeeState.TAMPED
+
+func set_tamped() -> void:
+	coffee_state = CoffeeState.TAMPED
 
 # Spin portafilter to lock in
 func lock_portafilter() -> void:
@@ -54,8 +71,11 @@ func snap_to_lock() -> void:
 # On entering the insertion area underneath the groundhead
 # lock in portafilter
 func _on_insert_area_area_entered(area: Area3D) -> void:
-	await get_tree().create_timer(1.0).timeout
-	grabbed = false
-	snap_to_lock()
-	await get_tree().create_timer(1)
-	lock_portafilter()
+	if can_lock():
+		await get_tree().create_timer(1.0).timeout
+		grabbed = false
+		snap_to_lock()
+		await get_tree().create_timer(1)
+		lock_portafilter()
+	else:
+		print("Tamp coffee grinds first")
