@@ -4,6 +4,8 @@ extends CSGSphere3D
 @export var hand: Node3D
 
 @onready var handle_grab_area: Area3D = $Handle/handleGrapArea
+@onready var cup_position: Marker3D = $"../EspressoMachine2/CupPosition"
+
 
 var grabbed: bool = false
 var grab_offset: Transform3D
@@ -28,3 +30,10 @@ func _on_pose_started(p_name: String) -> void:
 func _on_pose_ended(p_name: String) -> void:
 	if p_name.to_lower() == "index pinch":
 		grabbed = false
+
+
+func _on_cup_placement_area_area_entered(area: Area3D) -> void:
+		grabbed = false
+
+		global_position = cup_position.global_position
+		global_rotation_degrees = cup_position.global_rotation_degrees

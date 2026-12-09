@@ -43,6 +43,9 @@ radius = 0.18261719
 [sub_resource type="BoxShape3D" id="BoxShape3D_5j14c"]
 size = Vector3(1, 1, 2.0946045)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_34ygo"]
+size = Vector3(0.4456787, 0.28607178, 0.7885742)
+
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_34ygo"]
 height = 0.4214517
 radius = 0.022460938
@@ -409,6 +412,13 @@ horizontal_alignment = 1
 [node name="CupPosition" type="Marker3D" parent="content/EspressoMachine2" unique_id=2043600132]
 transform = Transform3D(0.06375239, 0, -0.3581612, 0, 0.34687537, 0, 0.34174883, 0, 0.066828616, 0.2428875, -0.38259074, 0.24280104)
 
+[node name="CupPlacementArea" type="Area3D" parent="content/EspressoMachine2" unique_id=1357696376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.4, 0.2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="content/EspressoMachine2/CupPlacementArea" unique_id=911247209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.020080328, 0.036875777, -0.10571289)
+shape = SubResource("BoxShape3D_34ygo")
+
 [node name="PortalifterHead" type="CSGCylinder3D" parent="content" unique_id=1740121274 node_paths=PackedStringArray("hand_detector", "hand")]
 transform = Transform3D(0.5061336, -0.007758443, 0.002030166, 0.0069801365, 0.56324184, -0.0024734717, -0.001834729, 0.0025587117, 0.5506353, -0.059660118, 0.14481756, -0.09208122)
 use_collision = true
@@ -705,6 +715,7 @@ environment = SubResource("Environment_c4jos")
 [connection signal="area_entered" from="content/EspressoMachine2/InsertArea" to="content/PortalifterHead" method="_on_insert_area_area_entered"]
 [connection signal="area_entered" from="content/EspressoMachine2/Grinder/portalifterHolderSpace/GrindArea" to="content/PortalifterHead" method="_on_grind_area_area_entered"]
 [connection signal="value_changed" from="content/EspressoMachine2/GrindCoffee" to="content/EspressoMachine2/Grinder" method="_on_grind_coffee_value_changed"]
+[connection signal="area_entered" from="content/EspressoMachine2/CupPlacementArea" to="content/Cup" method="_on_cup_placement_area_area_entered"]
 [connection signal="area_entered" from="content/PortalifterHead/Area3D" to="content/PortalifterHead" method="_on_area_3d_area_entered"]
 [connection signal="area_entered" from="content/PortalifterHead/TampArea" to="content/Tamper" method="_on_tamp_area_area_entered"]
 [connection signal="pose_ended" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_ended"]
