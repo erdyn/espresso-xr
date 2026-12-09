@@ -3,6 +3,7 @@ extends CSGCylinder3D
 @onready var portafilter = $"../../PortalifterHead"
 @onready var cup = $"../../Cup"
 @onready var extraction_sound: AudioStreamPlayer3D = $ExtractionSound
+@onready var espresso_pour: GPUParticles3D = $EspressoPour
 
 func _on_extract_espresso_value_changed(new_value: bool) -> void:
 	if not new_value:
@@ -27,14 +28,14 @@ func _on_extract_espresso_value_changed(new_value: bool) -> void:
 
 	portafilter.busy = true
 	cup.busy = true
+	espresso_pour.emitting = true
 	extraction_sound.play()
 	await extraction_sound.finished
+	espresso_pour.emitting = false
 	portafilter.set_extracted()
 	cup.fill_cup()
 
 	portafilter.busy = false
 	cup.busy = false
-	
 
-	
 	print("Extraction completed")
