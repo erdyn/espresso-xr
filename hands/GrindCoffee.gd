@@ -22,6 +22,10 @@ func _ready() -> void:
 func _on_area_entered(area: Area3D) -> void:
 	if not area.is_in_group("finger_tip"):
 		return
+
+	print("Grinder button touched")
+
+	# Keep the rest of your existing code
 		
 	if behavior == BType.IN_OUT:
 		$MeshInstance3D.get_surface_override_material(0).albedo_color = in_color 

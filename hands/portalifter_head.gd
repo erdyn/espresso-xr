@@ -22,6 +22,7 @@ var grabbed: bool = false
 var grab_offset: Transform3D
 
 var busy: bool = false
+var in_grinder: bool = false
 
 # Detect grab with hand pose
 func _ready() -> void:
@@ -44,6 +45,7 @@ func _on_pose_started(p_name: String) -> void:
 			if area.is_in_group("finger_tip") and hand.is_ancestor_of(area):
 				grab_offset = hand.global_transform.affine_inverse() * global_transform
 				grabbed = true
+				in_grinder = false
 				break
 
 # Ungrab
@@ -116,18 +118,17 @@ func _on_insert_area_area_entered(_area: Area3D) -> void:
 func _on_grind_area_area_entered(_area: Area3D) -> void:
 	if not grabbed or busy:
 		return
-		
+
 	if is_filter_empty():
-		busy = true
 		grabbed = false
+
 		global_position = grind_position.global_position
 		global_rotation_degrees = grind_position.global_rotation_degrees
-		
-		# need to implement coffee grinds on grinder
-		await get_tree().create_timer(1.0).timeout
-		set_ground()
-		busy = false
 
+		in_grinder = true
+		print("Portafilter placed in grinder")
+		print("Portafilter busy: ", busy)
+		
 # Match appearance to coffee state
 func update_appearance() -> void:
 	match coffee_state:

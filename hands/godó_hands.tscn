@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://e0tg3ajyvad4" path="res://hands/hand.gd" id="7_2sspw"]
 [ext_resource type="Script" uid="uid://d0xs0fiumw65b" path="res://hands/portalifter_head.gd" id="7_a0joh"]
 [ext_resource type="Script" uid="uid://clwpytulrvsk6" path="res://hands/GrindCoffee.gd" id="7_i4n1a"]
+[ext_resource type="AudioStream" uid="uid://c73at2rkuqllr" path="res://assets/audios/GRIND.wav" id="7_osuj2"]
+[ext_resource type="Script" uid="uid://cuh881c7x1rd7" path="res://hands/grinder.gd" id="7_x7nt5"]
 [ext_resource type="Script" uid="uid://gfkxvnlax46e" path="res://hands/tamper.gd" id="8_a0joh"]
 [ext_resource type="Script" uid="uid://muj58x3jqroj" path="res://addons/hand_pose_detector/hand_pose_detector.gd" id="8_osuj2"]
 [ext_resource type="Resource" uid="uid://ckjd0xa2a240p" path="res://addons/hand_pose_detector/poses/standard_pose_set.tres" id="9_x7nt5"]
@@ -363,6 +365,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24214888, 0.097347856, 0.29
 [node name="Grinder" type="CSGBox3D" parent="content/EspressoMachine2" unique_id=902485020]
 transform = Transform3D(0.9999543, 0, 0.009575517, -4.111561e-06, 0.9999999, 0.00042936293, -0.009575516, -0.0004293827, 0.99995416, -0.27753758, 0.2453872, 0.23133826)
 size = Vector3(0.24676514, 0.115753174, 0.28778076)
+script = ExtResource("7_x7nt5")
 
 [node name="portalifterHolder" type="CSGBox3D" parent="content/EspressoMachine2/Grinder" unique_id=1358702063]
 transform = Transform3D(1, 0, 9.313226e-10, 4.3201e-11, 1.0000001, 0, -2.4680048e-07, -5.820766e-11, 0.99999994, 0.0028465986, -0.213552, -0.035078496)
@@ -381,6 +384,11 @@ transform = Transform3D(1, -4.5474735e-13, 9.313226e-10, 4.5474735e-13, 1, 0, 0,
 [node name="CollisionShape3D" type="CollisionShape3D" parent="content/EspressoMachine2/Grinder/portalifterHolderSpace/GrindArea" unique_id=1121691819]
 transform = Transform3D(0.20000003, -6.082246e-12, 0, 0, 0.2, -1.4551915e-11, 3.4924597e-10, 7.275958e-12, 0.2, 0, -4.7683716e-07, 0.10946047)
 shape = SubResource("BoxShape3D_5j14c")
+
+[node name="GrindingSound" type="AudioStreamPlayer3D" parent="content/EspressoMachine2/Grinder" unique_id=1803568891]
+stream = ExtResource("7_osuj2")
+max_db = -5.0
+max_distance = 5.0
 
 [node name="GrindCoffee" parent="content/EspressoMachine2" unique_id=1412421874 instance=ExtResource("1_246bf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30112946, 0.40243328, 0.5350862)
@@ -660,6 +668,7 @@ environment = SubResource("Environment_c4jos")
 [connection signal="value_changed" from="content/toggle" to="content/recieve_signals" method="_on_button_2_value_changed"]
 [connection signal="area_entered" from="content/EspressoMachine2/InsertArea" to="content/PortalifterHead" method="_on_insert_area_area_entered"]
 [connection signal="area_entered" from="content/EspressoMachine2/Grinder/portalifterHolderSpace/GrindArea" to="content/PortalifterHead" method="_on_grind_area_area_entered"]
+[connection signal="value_changed" from="content/EspressoMachine2/GrindCoffee" to="content/EspressoMachine2/Grinder" method="_on_grind_coffee_value_changed"]
 [connection signal="area_entered" from="content/PortalifterHead/Area3D" to="content/PortalifterHead" method="_on_area_3d_area_entered"]
 [connection signal="area_entered" from="content/PortalifterHead/TampArea" to="content/Tamper" method="_on_tamp_area_area_entered"]
 [connection signal="pose_ended" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_ended"]
