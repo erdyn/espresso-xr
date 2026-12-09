@@ -5,7 +5,9 @@ extends CSGSphere3D
 
 @onready var handle_grab_area: Area3D = $Handle/handleGrapArea
 @onready var cup_position: Marker3D = $"../EspressoMachine2/CupPosition"
+@onready var coffee_liquid = $coffeeLiquid
 
+var contains_coffee: bool = false
 
 var grabbed: bool = false
 var grab_offset: Transform3D
@@ -15,7 +17,8 @@ var busy: bool = false
 func _ready() -> void:
 	hand_detector.connect("pose_started", _on_pose_started)
 	hand_detector.connect("pose_ended", _on_pose_ended)
-
+	coffee_liquid.hide()
+	
 func _process(_delta: float) -> void:
 	if grabbed:
 		global_transform = hand.global_transform * grab_offset
@@ -29,6 +32,7 @@ func _on_pose_started(p_name: String) -> void:
 			if area.is_in_group("finger_tip") and hand.is_ancestor_of(area):
 				grab_offset = hand.global_transform.affine_inverse() * global_transform
 				grabbed = true
+				in_position = false
 				print("Cup grabbed")
 				break
 
@@ -51,3 +55,7 @@ func _on_cup_placement_area_area_entered(area: Area3D) -> void:
 
 	in_position = true
 	print("Cup placed")
+
+func fill_cup() -> void:
+	coffee_liquid.show()
+	contains_coffee = true

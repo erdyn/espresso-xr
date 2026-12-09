@@ -61,6 +61,15 @@ func is_ground() -> bool:
 
 func is_tamped() -> bool:
 	return coffee_state == CoffeeState.TAMPED
+	
+func is_locked() -> bool:
+	return coffee_state == CoffeeState.LOCKED
+
+func is_extracted()-> bool:
+	return coffee_state == CoffeeState.EXTRACTED
+
+func set_filter_empty() -> void:
+	set_coffee_state(CoffeeState.EMPTY)
 
 func set_tamped() -> void:
 	set_coffee_state(CoffeeState.TAMPED)
@@ -70,6 +79,9 @@ func set_ground() -> void:
 	
 func set_locked() -> void:
 	set_coffee_state(CoffeeState.LOCKED)
+
+func set_extracted() -> void:
+	set_coffee_state(CoffeeState.EXTRACTED)
 
 # Spin portafilter to lock in
 func lock_portafilter() -> void:

@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://ox8smfnahvcm" path="res://hands/xr_camera_3d.gd" id="6_i4n1a"]
 [ext_resource type="Script" uid="uid://e0tg3ajyvad4" path="res://hands/hand.gd" id="7_2sspw"]
 [ext_resource type="Script" uid="uid://d0xs0fiumw65b" path="res://hands/portalifter_head.gd" id="7_a0joh"]
+[ext_resource type="Script" uid="uid://dkvq8ufyu31t3" path="res://hands/group_head.gd" id="7_cvdvv"]
 [ext_resource type="Script" uid="uid://clwpytulrvsk6" path="res://hands/GrindCoffee.gd" id="7_i4n1a"]
 [ext_resource type="AudioStream" uid="uid://c73at2rkuqllr" path="res://assets/audios/GRIND.wav" id="7_osuj2"]
 [ext_resource type="Script" uid="uid://cuh881c7x1rd7" path="res://hands/grinder.gd" id="7_x7nt5"]
@@ -18,6 +19,7 @@
 [ext_resource type="FontFile" uid="uid://bt6meexndyuil" path="res://examples_dd3d/Roboto-Bold.ttf" id="10_7x46j"]
 [ext_resource type="Script" uid="uid://8qemx50ogm7m" path="res://addons/hand_pose_detector/hand_pose_controller.gd" id="10_g5fh6"]
 [ext_resource type="Script" uid="uid://by434t17106ou" path="res://addons/hand_pose_detector/hand_pose_action.gd" id="11_cvdvv"]
+[ext_resource type="Script" uid="uid://bjorvbjrctpl6" path="res://hands/ExtractEspressoButton.gd" id="11_q0m23"]
 [ext_resource type="Script" uid="uid://ekbqoqfaf73f" path="res://hands/instructions_label.gd" id="11_rno2n"]
 [ext_resource type="Script" uid="uid://be8rw17eqeeg4" path="res://hands/cup.gd" id="12_x7nt5"]
 [ext_resource type="Script" uid="uid://cmyxeshkakwd8" path="res://addons/hand_pose_detector/hand_pose_action_map.gd" id="13_da44y"]
@@ -74,6 +76,9 @@ radius = 0.045410156
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2aowm"]
 radius = 0.18115234
 height = 0.3623047
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2aowm"]
+albedo_color = Color(0.2784314, 0.14509805, 0.039215688, 1)
 
 [sub_resource type="Resource" id="Resource_ex01c"]
 script = ExtResource("13_da44y")
@@ -341,6 +346,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22680563, 0.24427354, 0.276
 radius = 0.20458984
 height = 0.14013672
 material = SubResource("StandardMaterial3D_ntsou")
+script = ExtResource("7_cvdvv")
 
 [node name="grouphead_label" parent="content/EspressoMachine2/GroupHead" unique_id=1875738103 instance=ExtResource("2_2of5o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0012974739, 0.019824326, 0.25416917)
@@ -418,6 +424,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.4, 0.2)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="content/EspressoMachine2/CupPlacementArea" unique_id=911247209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.020080328, 0.036875777, -0.10571289)
 shape = SubResource("BoxShape3D_34ygo")
+
+[node name="ExtractEspresso" parent="content/EspressoMachine2" unique_id=1716999353 instance=ExtResource("1_246bf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25020027, 0.40243328, 0.5350862)
+script = ExtResource("11_q0m23")
+
+[node name="espresso_label" parent="content/EspressoMachine2/ExtractEspresso" unique_id=228248554 instance=ExtResource("2_2of5o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0012975037, -0.095195584, 0.001258079)
+offset = Vector2(0, 300)
+text = "Extract"
+font_size = 60
+horizontal_alignment = 1
 
 [node name="PortalifterHead" type="CSGCylinder3D" parent="content" unique_id=1740121274 node_paths=PackedStringArray("hand_detector", "hand")]
 transform = Transform3D(0.5061336, -0.007758443, 0.002030166, 0.0069801365, 0.56324184, -0.0024734717, -0.001834729, 0.0025587117, 0.5506353, -0.059660118, 0.14481756, -0.09208122)
@@ -546,6 +563,13 @@ transform = Transform3D(0.9996884, 0, 0, 0, 0.49231753, 0, 0, 0, 1.0766544, 0, 0
 operation = 2
 radius = 0.5185547
 height = 1.0253906
+
+[node name="coffeeLiquid" type="CSGCylinder3D" parent="content/Cup" unique_id=163246400]
+transform = Transform3D(0.81386495, -0.026776994, 0.21428752, -0.02171559, -0.99323565, -0.0067238198, 0.20398742, 0.0010981136, -0.855698, 0.00094652176, -0.13299268, -0.0048413277)
+visible = false
+height = 0.16461182
+cone = true
+material = SubResource("StandardMaterial3D_2aowm")
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
 
@@ -716,6 +740,7 @@ environment = SubResource("Environment_c4jos")
 [connection signal="area_entered" from="content/EspressoMachine2/Grinder/portalifterHolderSpace/GrindArea" to="content/PortalifterHead" method="_on_grind_area_area_entered"]
 [connection signal="value_changed" from="content/EspressoMachine2/GrindCoffee" to="content/EspressoMachine2/Grinder" method="_on_grind_coffee_value_changed"]
 [connection signal="area_entered" from="content/EspressoMachine2/CupPlacementArea" to="content/Cup" method="_on_cup_placement_area_area_entered"]
+[connection signal="value_changed" from="content/EspressoMachine2/ExtractEspresso" to="content/EspressoMachine2/GroupHead" method="_on_extract_espresso_value_changed"]
 [connection signal="area_entered" from="content/PortalifterHead/Area3D" to="content/PortalifterHead" method="_on_area_3d_area_entered"]
 [connection signal="area_entered" from="content/PortalifterHead/TampArea" to="content/Tamper" method="_on_tamp_area_area_entered"]
 [connection signal="pose_ended" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_ended"]
