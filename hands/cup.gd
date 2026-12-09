@@ -9,6 +9,8 @@ extends CSGSphere3D
 
 var grabbed: bool = false
 var grab_offset: Transform3D
+var in_position: bool = true
+var busy: bool = false
 
 func _ready() -> void:
 	hand_detector.connect("pose_started", _on_pose_started)
@@ -19,6 +21,9 @@ func _process(_delta: float) -> void:
 		global_transform = hand.global_transform * grab_offset
 
 func _on_pose_started(p_name: String) -> void:
+	if busy:
+		return
+	
 	if p_name.to_lower() == "index pinch" and not grabbed:
 		for area in handle_grab_area.get_overlapping_areas():
 			if area.is_in_group("finger_tip") and hand.is_ancestor_of(area):
@@ -33,7 +38,16 @@ func _on_pose_ended(p_name: String) -> void:
 
 
 func _on_cup_placement_area_area_entered(area: Area3D) -> void:
-		grabbed = false
+	if not grabbed or busy:
+		return
 
-		global_position = cup_position.global_position
-		global_rotation_degrees = cup_position.global_rotation_degrees
+	if area != handle_grab_area:
+		return
+
+	grabbed = false
+
+	global_position = cup_position.global_position
+	global_rotation_degrees = cup_position.global_rotation_degrees
+
+	in_position = true
+	print("Cup placed")
