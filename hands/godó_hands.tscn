@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://cuh881c7x1rd7" path="res://hands/grinder.gd" id="7_x7nt5"]
 [ext_resource type="Script" uid="uid://gfkxvnlax46e" path="res://hands/tamper.gd" id="8_a0joh"]
 [ext_resource type="Script" uid="uid://muj58x3jqroj" path="res://addons/hand_pose_detector/hand_pose_detector.gd" id="8_osuj2"]
+[ext_resource type="AudioStream" uid="uid://kfmpw1e6107x" path="res://assets/audios/EXTRACTION.wav" id="8_q0m23"]
 [ext_resource type="Resource" uid="uid://ckjd0xa2a240p" path="res://addons/hand_pose_detector/poses/standard_pose_set.tres" id="9_x7nt5"]
 [ext_resource type="FontFile" uid="uid://bt6meexndyuil" path="res://examples_dd3d/Roboto-Bold.ttf" id="10_7x46j"]
 [ext_resource type="Script" uid="uid://8qemx50ogm7m" path="res://addons/hand_pose_detector/hand_pose_controller.gd" id="10_g5fh6"]
@@ -354,6 +355,10 @@ pixel_size = 0.0009
 text = "Grouphead
 "
 horizontal_alignment = 1
+
+[node name="ExtractionSound" type="AudioStreamPlayer3D" parent="content/EspressoMachine2/GroupHead" unique_id=1876787674]
+stream = ExtResource("8_q0m23")
+max_db = -0.432
 
 [node name="PortalifterHead" type="CSGCylinder3D" parent="content/EspressoMachine2" unique_id=2078166120]
 transform = Transform3D(0.9998983, -0.013773173, 0.0036868902, 0.013789691, 0.9998947, -0.004491957, -0.0036246208, 0.0045423517, 0.99998313, 0.22840714, 0.103002906, 0.30077726)

@@ -2,6 +2,7 @@ extends CSGCylinder3D
 
 @onready var portafilter = $"../../PortalifterHead"
 @onready var cup = $"../../Cup"
+@onready var extraction_sound: AudioStreamPlayer3D = $ExtractionSound
 
 func _on_extract_espresso_value_changed(new_value: bool) -> void:
 	if not new_value:
@@ -26,10 +27,11 @@ func _on_extract_espresso_value_changed(new_value: bool) -> void:
 
 	portafilter.busy = true
 	cup.busy = true
-
-	await get_tree().create_timer(5.0).timeout
-	cup.fill_cup()
+	extraction_sound.play()
+	await extraction_sound.finished
+	portafilter.set_ground()
 	portafilter.set_extracted()
+	cup.fill_cup()
 
 	portafilter.busy = false
 	cup.busy = false
