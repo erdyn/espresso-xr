@@ -3,7 +3,7 @@ extends CSGSphere3D
 @export var hand_detector: Node
 @export var hand: Node3D
 
-@onready var handle_grab_area: Area3D = $Handle/HandleGrabArea
+@onready var handle_grab_area: Area3D = $Handle/handleGrapArea
 
 var grabbed: bool = false
 var grab_offset: Transform3D
