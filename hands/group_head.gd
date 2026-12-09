@@ -29,7 +29,6 @@ func _on_extract_espresso_value_changed(new_value: bool) -> void:
 	cup.busy = true
 	extraction_sound.play()
 	await extraction_sound.finished
-	portafilter.set_ground()
 	portafilter.set_extracted()
 	cup.fill_cup()
 

@@ -39,6 +39,28 @@ albedo_color = Color(0.8627451, 0.5529412, 0.99607843, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ntsou"]
 albedo_color = Color(0.6523546, 0.41652486, 0.98180014, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yu6jw"]
+albedo_color = Color(0.2784314, 0.14509805, 0.039215688, 1)
+roughness = 0.5
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_q0m23"]
+direction = Vector3(0, -1, 0)
+spread = 2.0
+initial_velocity_min = 0.29999998
+initial_velocity_max = 0.5
+gravity = Vector3(0, -4, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = -2.2351742e-06
+damping_min = 1.0
+damping_max = 3.0000002
+collision_mode = 2
+
+[sub_resource type="SphereMesh" id="SphereMesh_q0m23"]
+radius = 0.004
+height = 0.005
+radial_segments = 8
+rings = 4
+
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_fa415"]
 height = 0.46087646
 radius = 0.18261719
@@ -360,6 +382,16 @@ horizontal_alignment = 1
 stream = ExtResource("8_q0m23")
 max_db = -0.432
 
+[node name="EspressoPour" type="GPUParticles3D" parent="content/EspressoMachine2/GroupHead" unique_id=1847489669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06936073, 0)
+material_override = SubResource("StandardMaterial3D_yu6jw")
+emitting = false
+amount = 200
+lifetime = 0.3
+speed_scale = 0.4
+process_material = SubResource("ParticleProcessMaterial_q0m23")
+draw_pass_1 = SubResource("SphereMesh_q0m23")
+
 [node name="PortalifterHead" type="CSGCylinder3D" parent="content/EspressoMachine2" unique_id=2078166120]
 transform = Transform3D(0.9998983, -0.013773173, 0.0036868902, 0.013789691, 0.9998947, -0.004491957, -0.0036246208, 0.0045423517, 0.99998313, 0.22840714, 0.103002906, 0.30077726)
 visible = false
@@ -575,6 +607,10 @@ visible = false
 height = 0.16461182
 cone = true
 material = SubResource("StandardMaterial3D_2aowm")
+
+[node name="CoffeeCollision" type="GPUParticlesCollisionBox3D" parent="content/Cup" unique_id=146829964]
+transform = Transform3D(0.5031758, 0, -4.0978193e-07, 0, 0.09999909, 0, -6.7800283e-07, 0, 0.36833936, 0, -0.10394809, 0)
+cull_mask = 4293918721
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
 
