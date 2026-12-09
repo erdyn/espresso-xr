@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cdn3w388xw0xd"]
+
+[node name="Node3D" type="Node3D" unique_id=1309966077]
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=1872814081]
+
+[node name="CSGTorus3D" type="CSGTorus3D" parent="CSGSphere3D" unique_id=1926867396]
+transform = Transform3D(-0.0062335716, 0.64068925, 0, -0.73291, -0.0054492126, 0, 0, 0, 1, -0.019869745, -0.19045928, -0.43595746)
+inner_radius = 0.25319776
+outer_radius = 0.119066626
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="CSGSphere3D" unique_id=653242761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4901161e-08, 0)
+operation = 2
+radius = 0.41989854
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGSphere3D" unique_id=652611297]
+transform = Transform3D(0.9996884, 0, 0, 0, 0.49231753, 0, 0, 0, 1.0766544, 0, 0.27662593, 0)
+operation = 2
+radius = 0.5185547
+height = 1.0253906

@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://8qemx50ogm7m" path="res://addons/hand_pose_detector/hand_pose_controller.gd" id="10_g5fh6"]
 [ext_resource type="Script" uid="uid://by434t17106ou" path="res://addons/hand_pose_detector/hand_pose_action.gd" id="11_cvdvv"]
 [ext_resource type="Script" uid="uid://ekbqoqfaf73f" path="res://hands/instructions_label.gd" id="11_rno2n"]
+[ext_resource type="Script" uid="uid://be8rw17eqeeg4" path="res://hands/cup.gd" id="12_x7nt5"]
 [ext_resource type="Script" uid="uid://cmyxeshkakwd8" path="res://addons/hand_pose_detector/hand_pose_action_map.gd" id="13_da44y"]
 [ext_resource type="PackedScene" uid="uid://dbs8uvn01ach8" path="res://addons/hand_pose_detector/hands/LeftHandHumanoid.gltf" id="14_180pi"]
 [ext_resource type="PackedScene" uid="uid://cend6ikv2su2t" path="res://hands/tip.tscn" id="15_3gry1"]
@@ -66,6 +67,10 @@ radius = 0.021484375
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_qw3dn"]
 height = 0.028805543
 radius = 0.045410156
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2aowm"]
+radius = 0.18115234
+height = 0.3623047
 
 [sub_resource type="Resource" id="Resource_ex01c"]
 script = ExtResource("13_da44y")
@@ -401,6 +406,9 @@ text = "Grind"
 font_size = 60
 horizontal_alignment = 1
 
+[node name="CupPosition" type="Marker3D" parent="content/EspressoMachine2" unique_id=2043600132]
+transform = Transform3D(0.06375239, 0, -0.3581612, 0, 0.34687537, 0, 0.34174883, 0, 0.066828616, 0.2428875, -0.38259074, 0.24280104)
+
 [node name="PortalifterHead" type="CSGCylinder3D" parent="content" unique_id=1740121274 node_paths=PackedStringArray("hand_detector", "hand")]
 transform = Transform3D(0.5061336, -0.007758443, 0.002030166, 0.0069801365, 0.56324184, -0.0024734717, -0.001834729, 0.0025587117, 0.5506353, -0.059660118, 0.14481756, -0.09208122)
 use_collision = true
@@ -500,6 +508,34 @@ Step two: Tamp coffee grinds
 Step three: Extract coffee
 "
 horizontal_alignment = 0
+
+[node name="Cup" type="CSGSphere3D" parent="content" unique_id=602601495 node_paths=PackedStringArray("hand_detector", "hand")]
+transform = Transform3D(0.021860223, 0, -0.12281084, 0, 0.12684496, 0, 0.117170416, 0, 0.022912547, 0.8333434, 0.05058542, 0.16079047)
+script = ExtResource("12_x7nt5")
+hand_detector = NodePath("../../XROrigin3D/right/HandPoseDetector")
+hand = NodePath("../../XROrigin3D/right")
+
+[node name="Handle" type="CSGTorus3D" parent="content/Cup" unique_id=1967825840]
+transform = Transform3D(-0.0062335716, 0.64068925, 0, -0.73291, -0.0054492126, 0, 0, 0, 1, -0.019869745, -0.19045928, -0.43595746)
+inner_radius = 0.25319776
+outer_radius = 0.119066626
+
+[node name="handleGrapArea" type="Area3D" parent="content/Cup/Handle" unique_id=675134311]
+
+[node name="handleCollisionShape" type="CollisionShape3D" parent="content/Cup/Handle/handleGrapArea" unique_id=1721299970]
+transform = Transform3D(1.2079047, 4.656613e-10, -8.684583e-08, 9.313226e-10, 0.9940194, 0, 1.1641532e-10, -1.4901161e-08, 1.0408925, 0.0136452615, -0.059429407, -0.033864975)
+shape = SubResource("CapsuleShape3D_2aowm")
+
+[node name="insideOfCup" type="CSGSphere3D" parent="content/Cup" unique_id=622097964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4901161e-08, 0)
+operation = 2
+radius = 0.41989854
+
+[node name="takeAwayRoofOfCup" type="CSGCylinder3D" parent="content/Cup" unique_id=752963633]
+transform = Transform3D(0.9996884, 0, 0, 0, 0.49231753, 0, 0, 0, 1.0766544, 0, 0.27662593, 0)
+operation = 2
+radius = 0.5185547
+height = 1.0253906
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
 
