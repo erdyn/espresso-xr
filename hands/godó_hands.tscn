@@ -319,11 +319,25 @@ material_override = ExtResource("6_2of5o")
 radius = 0.13623047
 height = 0.047729492
 
+[node name="pressure_guage" parent="content/EspressoMachine2/PressureGuage" unique_id=1111508208 instance=ExtResource("2_2of5o")]
+transform = Transform3D(1.5168638, -0.019186195, 0.02066472, -0.02528244, -0.009599612, 1.2481647, -0.022183392, -1.3009803, -0.009514631, 0.0011882782, 0.06429887, 0.0019853115)
+text = "Pressure Gauge"
+font_size = 40
+horizontal_alignment = 1
+width = 1000.0
+
 [node name="GroupHead" type="CSGCylinder3D" parent="content/EspressoMachine2" unique_id=1240518483]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22680563, 0.24427354, 0.27698696)
 radius = 0.20458984
 height = 0.14013672
 material = SubResource("StandardMaterial3D_ntsou")
+
+[node name="grouphead_label" parent="content/EspressoMachine2/GroupHead" unique_id=1875738103 instance=ExtResource("2_2of5o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0012974739, 0.019824326, 0.25416917)
+pixel_size = 0.0009
+text = "Grouphead
+"
+horizontal_alignment = 1
 
 [node name="PortalifterHead" type="CSGCylinder3D" parent="content/EspressoMachine2" unique_id=2078166120]
 transform = Transform3D(0.9998983, -0.013773173, 0.0036868902, 0.013789691, 0.9998947, -0.004491957, -0.0036246208, 0.0045423517, 0.99998313, 0.22840714, 0.103002906, 0.30077726)
@@ -371,6 +385,13 @@ shape = SubResource("BoxShape3D_5j14c")
 [node name="GrindCoffee" parent="content/EspressoMachine2" unique_id=1412421874 instance=ExtResource("1_246bf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30112946, 0.40243328, 0.5350862)
 script = ExtResource("7_i4n1a")
+
+[node name="grind_label" parent="content/EspressoMachine2/GrindCoffee" unique_id=655870058 instance=ExtResource("2_2of5o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0012975037, -0.095195584, 0.001258079)
+offset = Vector2(0, 300)
+text = "Grind"
+font_size = 60
+horizontal_alignment = 1
 
 [node name="PortalifterHead" type="CSGCylinder3D" parent="content" unique_id=1740121274 node_paths=PackedStringArray("hand_detector", "hand")]
 transform = Transform3D(0.5061336, -0.007758443, 0.002030166, 0.0069801365, 0.56324184, -0.0024734717, -0.001834729, 0.0025587117, 0.5506353, -0.059660118, 0.14481756, -0.09208122)
@@ -425,6 +446,12 @@ height = 0.0475
 cone = true
 material = SubResource("StandardMaterial3D_34ygo")
 
+[node name="portafilter_label" parent="content/PortalifterHead" unique_id=145285161 instance=ExtResource("2_2of5o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0012975037, -0.095195584, 0.001258079)
+text = "Portafilter"
+font_size = 70
+horizontal_alignment = 1
+
 [node name="Tamper" type="CSGCylinder3D" parent="content" unique_id=1194404008 node_paths=PackedStringArray("hand_detector", "hand")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0609428, 0.15618983, -0.21508397)
 use_collision = true
@@ -452,6 +479,11 @@ shape = SubResource("CylinderShape3D_8sic0")
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="content/Tamper/Area3D" unique_id=621235229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.042594917, -9.918213e-05)
 shape = SubResource("CylinderShape3D_qw3dn")
+
+[node name="tamper_label" parent="content/Tamper" unique_id=163052285 instance=ExtResource("2_2of5o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0012975037, -0.095195584, 0.001258079)
+text = "Tamper"
+horizontal_alignment = 1
 
 [node name="EspressoInstructions" type="Label3D" parent="content" unique_id=35588887]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5089728, 1.0432028, -1.6582298)

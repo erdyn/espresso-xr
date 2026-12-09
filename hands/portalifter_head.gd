@@ -16,10 +16,12 @@ enum CoffeeState {
 	EXTRACTED
 }
 
-var coffee_state: CoffeeState
+var coffee_state: CoffeeState = CoffeeState.EMPTY
 
 var grabbed: bool = false
 var grab_offset: Transform3D
+
+var busy: bool = false
 
 # Detect grab with hand pose
 func _ready() -> void:
@@ -34,6 +36,9 @@ func _process(_delta: float) -> void:
 
 # Grab with fist pose
 func _on_pose_started(p_name: String) -> void:
+	if busy or coffee_state == CoffeeState.LOCKED:
+		return
+
 	if p_name.to_lower() == "fist" and not grabbed:
 		for area in $Area3D.get_overlapping_areas():
 			if area.is_in_group("finger_tip") and hand.is_ancestor_of(area):
@@ -66,6 +71,11 @@ func set_locked() -> void:
 
 # Spin portafilter to lock in
 func lock_portafilter() -> void:
+	# Safeguard
+	if busy or not is_tamped():
+		return
+	
+	busy = true
 	grabbed = false
 	position_portafilter_to_lock()
 	await get_tree().create_timer(1.0).timeout
@@ -74,10 +84,14 @@ func lock_portafilter() -> void:
 	
 	lock_angle_tween.tween_property(
 		self,
-		"rotation_degrees:y",
-		rotation_degrees.y + 45.0,
+		"global_rotation_degrees:y",
+		global_rotation_degrees.y + 45.0,
 		1.0
 	)
+	
+	await lock_angle_tween.finished
+	set_locked()
+	busy = false
 	
 	
 func position_portafilter_to_lock() -> void:
@@ -89,16 +103,22 @@ func position_portafilter_to_lock() -> void:
 	global_rotation_degrees = lock_in_starting_orientation
 
 # On entering the insertion area underneath the groundhead
-func _on_insert_area_area_entered(area: Area3D) -> void:
+func _on_insert_area_area_entered(_area: Area3D) -> void:
+	if not grabbed or busy:
+		return
+
 	if is_tamped():
 		lock_portafilter()
-		set_locked()
 	elif is_filter_empty() or is_ground():
 		instruction.show_instruction("Tamp coffee grinds first")
 
 
-func _on_grind_area_area_entered(area: Area3D) -> void:
+func _on_grind_area_area_entered(_area: Area3D) -> void:
+	if not grabbed or busy:
+		return
+		
 	if is_filter_empty():
+		busy = true
 		grabbed = false
 		global_position = grind_position.global_position
 		global_rotation_degrees = grind_position.global_rotation_degrees
@@ -106,6 +126,7 @@ func _on_grind_area_area_entered(area: Area3D) -> void:
 		# need to implement coffee grinds on grinder
 		await get_tree().create_timer(1.0).timeout
 		set_ground()
+		busy = false
 
 # Match appearance to coffee state
 func update_appearance() -> void:
