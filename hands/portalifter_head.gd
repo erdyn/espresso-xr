@@ -1,4 +1,5 @@
 extends CSGCylinder3D
+# Portafilter
 
 @export var hand_detector: Node
 @export var hand: Node3D
@@ -7,6 +8,7 @@ extends CSGCylinder3D
 @onready var instruction = $"../../XROrigin3D/XRCamera3D/InstructionsLabel"
 @onready var loose_grinds = $LooseGrinds
 @onready var tamped_grinds = $TampedGrinds
+@onready var progress = $"../EspressoInstructions"
 
 enum CoffeeState {
 	EMPTY,
@@ -37,16 +39,23 @@ func _process(_delta: float) -> void:
 
 # Grab with fist pose
 func _on_pose_started(p_name: String) -> void:
-	if busy or coffee_state == CoffeeState.LOCKED:
+	if p_name.to_lower() != "fist" or grabbed:
 		return
 
-	if p_name.to_lower() == "fist" and not grabbed:
-		for area in $Area3D.get_overlapping_areas():
-			if area.is_in_group("finger_tip") and hand.is_ancestor_of(area):
-				grab_offset = hand.global_transform.affine_inverse() * global_transform
-				grabbed = true
-				in_grinder = false
-				break
+	for area in $Area3D.get_overlapping_areas():
+		if area.is_in_group("finger_tip") and hand.is_ancestor_of(area):
+			if busy:
+				instruction.show_instruction("Please wait for the current action to finish")
+				return
+			if is_locked():
+				instruction.show_instruction("Portafilter is locked. Complete extraction first")
+				return
+			grab_offset = hand.global_transform.affine_inverse() * global_transform
+			grabbed = true
+			in_grinder = false
+			
+			show_next_instruction()
+			break
 
 # Ungrab
 func _on_pose_ended(p_name: String) -> void:
@@ -123,8 +132,8 @@ func _on_insert_area_area_entered(_area: Area3D) -> void:
 
 	if is_tamped():
 		lock_portafilter()
-	elif is_filter_empty() or is_ground():
-		instruction.show_instruction("Tamp coffee grinds first")
+	else:
+		show_next_instruction()
 
 
 func _on_grind_area_area_entered(_area: Area3D) -> void:
@@ -133,13 +142,13 @@ func _on_grind_area_area_entered(_area: Area3D) -> void:
 
 	if is_filter_empty():
 		grabbed = false
-
 		global_position = grind_position.global_position
 		global_rotation_degrees = grind_position.global_rotation_degrees
 
 		in_grinder = true
-		print("Portafilter placed in grinder")
-		print("Portafilter busy: ", busy)
+		instruction.show_instruction("Press the Grind button")
+	else:
+		show_next_instruction()
 		
 # Match appearance to coffee state
 func update_appearance() -> void:
@@ -159,3 +168,20 @@ func update_appearance() -> void:
 func set_coffee_state(new_state: CoffeeState) -> void:
 	coffee_state = new_state
 	update_appearance()
+
+func show_next_instruction() -> void:
+	match coffee_state:
+		CoffeeState.EMPTY:
+			instruction.show_instruction("Place the portafilter in the grinder holder")
+
+		CoffeeState.GROUND:
+			instruction.show_instruction("Use the tamper to compress the coffee grounds")
+
+		CoffeeState.TAMPED:
+			instruction.show_instruction("Insert the portafilter underneath the group head")
+
+		CoffeeState.LOCKED:
+			instruction.show_instruction("Position the cup and press Extract")
+
+		CoffeeState.EXTRACTED:
+			instruction.show_instruction("Remove the used coffee grounds")

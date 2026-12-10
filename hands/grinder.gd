@@ -1,4 +1,5 @@
 extends CSGBox3D
+# Grinder
 
 @onready var portafilter = $"../../PortalifterHead"
 @onready var grinding_sound: AudioStreamPlayer3D = $GrindingSound

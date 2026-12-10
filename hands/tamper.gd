@@ -1,4 +1,5 @@
 extends CSGCylinder3D
+# Tamper
 
 @export var hand_detector: Node
 @export var hand: Node

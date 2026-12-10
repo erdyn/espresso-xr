@@ -26,6 +26,7 @@
 [ext_resource type="Script" uid="uid://cmyxeshkakwd8" path="res://addons/hand_pose_detector/hand_pose_action_map.gd" id="13_da44y"]
 [ext_resource type="PackedScene" uid="uid://dbs8uvn01ach8" path="res://addons/hand_pose_detector/hands/LeftHandHumanoid.gltf" id="14_180pi"]
 [ext_resource type="PackedScene" uid="uid://cend6ikv2su2t" path="res://hands/tip.tscn" id="15_3gry1"]
+[ext_resource type="Script" uid="uid://cagum6t04q4rd" path="res://hands/espresso_instructions.gd" id="15_da44y"]
 [ext_resource type="PackedScene" uid="uid://djwjeo1w1sydx" path="res://addons/hand_pose_detector/hands/RightHandHumanoid.gltf" id="16_n6pw6"]
 [ext_resource type="PackedScene" uid="uid://df5hynbooj1uj" path="res://addons/hand_pose_detector/hand_pose_detector.tscn" id="17_f4vkd"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="18_njldn"]
@@ -567,11 +568,20 @@ horizontal_alignment = 1
 
 [node name="EspressoInstructions" type="Label3D" parent="content" unique_id=35588887]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5089728, 1.0432028, -1.6582298)
-text = "Step one: Retrieve coffee grinds
-Step two: Tamp coffee grinds
-Step three: Extract coffee
-"
+text = "ESPRESSO PREPARATION
+
+☐ 1. Grind the coffee
+
+☐ 2. Tamp the coffee grounds
+
+☐ 3. Lock the portafilter
+
+☐ 4. Position the cup
+
+☐ 5. Extract the espresso"
 horizontal_alignment = 0
+line_spacing = 1.0
+script = ExtResource("15_da44y")
 
 [node name="Cup" type="CSGSphere3D" parent="content" unique_id=602601495 node_paths=PackedStringArray("hand_detector", "hand")]
 transform = Transform3D(0.021860223, 0, -0.12281084, 0, 0.12684496, 0, 0.117170416, 0, 0.022912547, 0.8333434, 0.05058542, 0.16079047)
@@ -624,12 +634,12 @@ spawn_in_front = NodePath("../../content")
 current = true
 
 [node name="InstructionsLabel" type="Label3D" parent="XROrigin3D/XRCamera3D" unique_id=1884294427]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17951334, 0.1527754, -1.0851972)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.092294544, 0.1527754, -1.1738861)
 visible = false
 billboard = 2
 text = "Hello Text"
 font = ExtResource("10_7x46j")
-font_size = 22
+font_size = 18
 script = ExtResource("11_rno2n")
 
 [node name="left" type="XRNode3D" parent="XROrigin3D" unique_id=857214756]

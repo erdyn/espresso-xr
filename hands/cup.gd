@@ -1,4 +1,5 @@
 extends CSGSphere3D
+# Cup
 
 @export var hand_detector: Node
 @export var hand: Node3D
