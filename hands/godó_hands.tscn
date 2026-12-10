@@ -580,7 +580,8 @@ text = "ESPRESSO PREPARATION
 
 ☐ 5. Extract the espresso"
 horizontal_alignment = 0
-line_spacing = 1.0
+line_spacing = 4.0
+autowrap_mode = 3
 script = ExtResource("15_da44y")
 
 [node name="Cup" type="CSGSphere3D" parent="content" unique_id=602601495 node_paths=PackedStringArray("hand_detector", "hand")]
@@ -640,6 +641,8 @@ billboard = 2
 text = "Hello Text"
 font = ExtResource("10_7x46j")
 font_size = 18
+line_spacing = 4.0
+autowrap_mode = 3
 script = ExtResource("11_rno2n")
 
 [node name="left" type="XRNode3D" parent="XROrigin3D" unique_id=857214756]

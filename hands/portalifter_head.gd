@@ -100,6 +100,7 @@ func lock_portafilter() -> void:
 	
 	busy = true
 	grabbed = false
+	instruction.show_instruction("Securing the portafilter...")
 	position_portafilter_to_lock()
 	await get_tree().create_timer(0.4).timeout
 	
@@ -115,7 +116,8 @@ func lock_portafilter() -> void:
 	await lock_angle_tween.finished
 	set_locked()
 	busy = false
-	
+	progress.complete_step(2)
+	show_next_instruction()
 	
 func position_portafilter_to_lock() -> void:
 	# Starting orientation 45 degrees left of marker

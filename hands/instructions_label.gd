@@ -1,20 +1,20 @@
 extends Label3D
-# instructions label
+# Instructions Label
 
-# Called when the node enters the scene tree for the first time.
+var message_id: int = 0
+
 func _ready() -> void:
-	pass # Replace with function body.
+	hide()
 
+func show_instruction(message: String, duration: float = 4.0) -> void:
+	message_id += 1
+	var current_id = message_id
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
-func show_instruction(message: String) -> void:
 	self.text = message
 	self.visible = true
 
-	await get_tree().create_timer(3.0).timeout
-
-	self.visible = false
+	await get_tree().create_timer(duration).timeout
+	
+	# Skip hiding label if there is a newer message that is then being displayed
+	if current_id == message_id:
+		self.visible = false
