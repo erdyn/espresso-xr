@@ -9,14 +9,12 @@ extends CSGCylinder3D
 
 var grabbed: bool = false
 var grab_offset: Transform3D
+var busy: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	hand_detector.connect("pose_started", _on_pose_started)
 	hand_detector.connect("pose_ended", _on_pose_ended)
-	
-	
-	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -38,16 +36,54 @@ func _on_pose_ended(p_name: String) -> void:
 		grabbed = false
 		
 func tamp() -> void:
+	if busy or portafilter.busy:
+		return
+
+	busy = true
+	portafilter.busy = true
 	grabbed = false
-	# Position tamper properly for animation
-	await get_tree().create_timer(0.5).timeout
-	global_position = tamp_position.global_position
-	global_rotation = tamp_position.global_rotation
-	
+
+	var press_position = tamp_position.global_position
+	var raised_position = press_position + Vector3(0, 0.03, 0)
+
+	# Smoothly align above the portafilter
+	var align_tween = create_tween().set_parallel(true)
+
+	align_tween.tween_property(
+		self, "global_position", raised_position, 0.25
+	)
+	align_tween.tween_property(
+		self, "global_rotation", tamp_position.global_rotation, 0.25
+	)
+
+	await align_tween.finished
+
+	# Press down into the coffee
+	var press_tween = create_tween()
+	press_tween.tween_property(
+		self, "global_position", press_position, 0.3
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+	await press_tween.finished
+
 	portafilter.set_tamped()
+
+	# Lift the tamper after compression
+	var lift_tween = create_tween()
+	lift_tween.tween_property(
+		self, "global_position", raised_position, 0.25
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+	await lift_tween.finished
+
+	busy = false
+	portafilter.busy = false
 
 # User puts tamper on portafilter head
 func _on_tamp_area_area_entered(area: Area3D) -> void:
+	if busy:
+		return
+
 	if not grabbed:
 		return
 	

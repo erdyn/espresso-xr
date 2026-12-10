@@ -28,12 +28,13 @@ func _on_extract_espresso_value_changed(new_value: bool) -> void:
 
 	portafilter.busy = true
 	cup.busy = true
-	espresso_pour.emitting = true
 	extraction_sound.play()
+	await get_tree().create_timer(1.5).timeout
+	espresso_pour.emitting = true
 	await extraction_sound.finished
+	cup.fill_cup()
 	espresso_pour.emitting = false
 	portafilter.set_extracted()
-	cup.fill_cup()
 
 	portafilter.busy = false
 	cup.busy = false

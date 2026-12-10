@@ -92,7 +92,7 @@ func lock_portafilter() -> void:
 	busy = true
 	grabbed = false
 	position_portafilter_to_lock()
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(0.4).timeout
 	
 	var lock_angle_tween = create_tween()
 	
@@ -100,7 +100,7 @@ func lock_portafilter() -> void:
 		self,
 		"global_rotation_degrees:y",
 		global_rotation_degrees.y + 45.0,
-		1.0
+		0.7
 	)
 	
 	await lock_angle_tween.finished
