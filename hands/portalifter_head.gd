@@ -9,6 +9,7 @@ extends CSGCylinder3D
 @onready var loose_grinds = $LooseGrinds
 @onready var tamped_grinds = $TampedGrinds
 @onready var progress = $"../EspressoInstructions"
+@onready var empty_plop_sound: AudioStreamPlayer3D = $EmptySound
 
 enum CoffeeState {
 	EMPTY,
@@ -203,8 +204,8 @@ func show_next_instruction() -> void:
 			
 
 func empty_portafilter() -> void:
+	empty_plop_sound.play()
 	set_filter_empty()
-
 	instruction.show_instruction(
 		"Used coffee grounds removed!",
 		5.0

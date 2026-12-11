@@ -5,7 +5,7 @@ extends CSGBox3D
 @onready var grinding_sound: AudioStreamPlayer3D = $GrindingSound
 @onready var instruction = $"../../../XROrigin3D/XRCamera3D/InstructionsLabel"
 @onready var progress = $"../../EspressoInstructions"
-
+@onready var button_click: AudioStreamPlayer3D = $"../GrindCoffee/ButtonClickSound"
 
 func _on_grind_coffee_value_changed(new_value: bool) -> void:
 	if not new_value:
@@ -22,7 +22,8 @@ func _on_grind_coffee_value_changed(new_value: bool) -> void:
 	if not portafilter.is_filter_empty():
 		portafilter.show_next_instruction()
 		return
-
+	
+	button_click.play()
 	print("Grinding started")
 
 	portafilter.busy = true

@@ -9,7 +9,7 @@ extends CSGSphere3D
 @onready var coffee_liquid = $coffeeLiquid
 @onready var progress = $"../EspressoInstructions"
 @onready var instruction = $"../../XROrigin3D/XRCamera3D/InstructionsLabel"
-
+@onready var spill_sound: AudioStreamPlayer3D = $SpillSound
 var contains_coffee: bool = false
 
 var grabbed: bool = false
@@ -102,6 +102,7 @@ func fill_cup() -> void:
 	contains_coffee = true
 	
 func empty_cup() -> void:
+	spill_sound.play()
 	coffee_liquid.hide()
 	contains_coffee = false
 
