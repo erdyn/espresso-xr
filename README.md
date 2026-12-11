@@ -109,9 +109,63 @@ Once the cup and portafilter have been emptied, the progress checklist resets, a
 
 ## List of classes/assets in the project
 
+### Scripts
+
 | Class/asset | Source |
 |---|---|
-| To be added | To be added |
+| `portalifter_head.gd` | Self-written – Portafilter grabbing, placement, state management, locking and removal of used coffee grounds |
+| `cup.gd` | Self-written – Cup grabbing, positioning, filling and emptying |
+| `tamper.gd` | Self-written – Tamper interaction and animated compression of coffee grounds |
+| `grinder.gd` | Self-written – Coffee grinding logic and validation |
+| `grinder_hint.gd` | Self-written – Animated contextual placement hint |
+| `group_head.gd` | Self-written – Espresso extraction logic, particle effects and interaction validation |
+| `espresso_instructions.gd` | Self-written – Dynamic progress checklist and preparation reset |
+| `instructions_label.gd` | Self-written – Contextual instructions, warnings and timed educational feedback |
+| `GrindCoffee.gd` | Adapted from Godó Hands button interaction code |
+| `ExtractEspressoButton.gd` | Adapted from Godó Hands button interaction code |
+| `button.gd` | From [Godó Hands](https://github.com/skooter500/hands) |
+| `hand.gd` | From [Godó Hands](https://github.com/skooter500/hands) |
+| `xr_camera_3d.gd` | From [Godó Hands](https://github.com/skooter500/hands) |
+
+### Scenes and 3D Assets
+
+| Class/asset | Source |
+|---|---|
+| `godó_hands.tscn` | Modified from [Godó Hands](https://github.com/skooter500/hands) to incorporate the espresso preparation environment |
+| `EspressoMachine.tscn` | Self-created using Godot CSG nodes |
+| `cup.tscn` | Self-created using Godot CSG nodes |
+| `tamperScene.tscn` | Self-created using Godot CSG nodes |
+| Portafilter model | Self-created using Godot CSG nodes |
+| Grinder model | Self-created using Godot CSG nodes |
+| Coffee grounds and espresso liquid models | Self-created using Godot CSG nodes |
+| Espresso pouring particle effect | Self-created using Godot GPU particles |
+| Instructional labels and progress checklist | Self-created using Godot Label3D nodes |
+| Espresso machine buttons | Adapted from [Godó Hands](https://github.com/skooter500/hands) |
+
+### Audio Assets
+
+| Class/asset | Source |
+|---|---|
+| `GRIND.wav` | Coffee grinding sound – [Source to be added] |
+| `EXTRACTION.wav` | Espresso extraction sound – [Source to be added] |
+| `TAMP.wav` | Tamping sound – [Source to be added] |
+| `SPILL.wav` | Liquid spilling sound – [Source to be added] |
+| `PLOP.wav` | Object placement sound – [Source to be added] |
+| `PLACE_FILTER.wav` | Portafilter placement sound – [Source to be added] |
+| `ATTACH_FILTER.wav` | Portafilter locking sound – [Source to be added] |
+| `BUTTON.ogg` | Button press sound – [Source to be added] |
+| `JAZZ.ogg` | Background jazz music – [Source to be added] |
+
+### External Libraries and Addons
+
+| Class/asset | Source |
+|---|---|
+| Godó Hands | [Bryan Duggan – Godó Hands](https://github.com/skooter500/hands) |
+| Godot XR Tools | [Godot XR Tools](https://github.com/GodotVR/godot-xr-tools) |
+| Godot OpenXR Vendors | [Godot OpenXR Vendors](https://github.com/GodotVR/godot_openxr_vendors) |
+| Hand Pose Detector | [Malcolm Nixon – Hand Pose Detector](https://github.com/Malcolmnixon/GodotHandPoseDetector) |
+| CSG Blockout | External addon included in the starter project |
+| Debug Draw 3D | External addon included in the starter project |
 
 ## References
 
