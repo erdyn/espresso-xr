@@ -169,7 +169,39 @@ Once the cup and portafilter have been emptied, the progress checklist resets, a
 
 ## References
 
-*To be added as external resources, libraries and assets are used.*
+### Starter Project and Libraries
+
+- [Godó Hands – Bryan Duggan](https://github.com/skooter500/hands) – Starter project used as the foundation for XR setup, hand tracking, gesture recognition and holographic button interactions.
+- [Godot XR Tools](https://github.com/GodotVR/godot-xr-tools) – XR interaction library included in the starter project.
+- [Godot OpenXR Vendors](https://github.com/GodotVR/godot_openxr_vendors) – Support for OpenXR and Meta Quest functionality.
+- [Hand Pose Detector – Malcolm Nixon](https://github.com/Malcolmnixon/GodotHandPoseDetector) – Hand pose and gesture recognition.
+
+### Lecture Notes and Learning Resources
+
+The following lecture resources provided by Bryan Duggan were consulted during development:
+- [Tank Shooting Presentation](https://github.com/skooter500/xr26/blob/main/notes/tank_shooting_presentation.md) – Referenced when developing the GPU particle effect for espresso extraction.
+- [GPU Particles Tutorial](https://github.com/skooter500/xr26/blob/main/notes/gpu_particles_tutorial.md) – Reference for particle systems and their configuration.
+- [Vectors](https://github.com/skooter500/xr26/blob/main/notes/vectors.pdf) – Reference for vector mathematics used in object orientation and movement detection.
+- [Tweens](https://github.com/skooter500/xr26/blob/main/notes/tweens.pdf) – Reference for creating smooth animations for equipment interactions and instructional hints.
+- [Tween Easing](https://github.com/skooter500/xr26/blob/main/notes/images/tween_easing.svg) – Reference for tween interpolation and easing.
+- [Godot Quick Reference](https://github.com/skooter500/csresources/blob/main/godot_ref.pdf) – Reference for Godot editor shortcuts and controls.
+
+### Tutorials and Documentation
+
+- [Godot CSG YouTube Tutorial](https://youtu.be/ke5KpqcoiIU) – Reference for creating 3D models using constructive solid geometry.
+- [Godot Engine Documentation](https://docs.godotengine.org/en/stable/) – General reference for Godot nodes, GDScript and engine functionality.
+
+### Espresso Machine Research
+
+- [Espresso Machine Parts, Names and Diagram – Sliding Motion](https://slidingmotion.com/espresso-machine-parts-names-diagram/) – Reference for identifying espresso machine components, understanding their terminology and informing the design of the virtual espresso machine.
+
+### Audio Assets
+
+- [Audio, adding sound effects- Godot Docs](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer3d.html)
+
+### AI-Assisted Development
+
+Minimal ChatGPT and Claude usage during development to assist with explaining Godot functionality, debugging java sdk errors, for rewording coffee instructions and directions for using a Quest3.
 
 ## What I am most proud of in the assignment
 
