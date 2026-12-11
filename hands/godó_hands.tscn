@@ -684,7 +684,7 @@ stream = ExtResource("19_f4vkd")
 
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="content" unique_id=1725070194]
 stream = ExtResource("1_3gry1")
-volume_db = -25.0
+volume_db = -15.0
 autoplay = true
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
