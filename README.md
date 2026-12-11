@@ -7,7 +7,7 @@ An interactive XR training simulator for using an espresso machine, developed wi
 
 **Student Number:** C23389191
 
-**Class Group:** To be added
+**Class Group:** Games Engines
 
 **Video:**
 
@@ -146,15 +146,15 @@ Once the cup and portafilter have been emptied, the progress checklist resets, a
 
 | Class/asset | Source |
 |---|---|
-| `GRIND.wav` | Coffee grinding sound – [Source to be added] |
-| `EXTRACTION.wav` | Espresso extraction sound – [Source to be added] |
-| `TAMP.wav` | Tamping sound – [Source to be added] |
-| `SPILL.wav` | Liquid spilling sound – [Source to be added] |
-| `PLOP.wav` | Object placement sound – [Source to be added] |
-| `PLACE_FILTER.wav` | Portafilter placement sound – [Source to be added] |
-| `ATTACH_FILTER.wav` | Portafilter locking sound – [Source to be added] |
-| `BUTTON.ogg` | Button press sound – [Source to be added] |
-| `JAZZ.ogg` | Background jazz music – [Source to be added] |
+| `GRIND.wav` | Coffee grinding sound – [Freesound](https://freesound.org/people/jimmybombimmy/sounds/368603/) |
+| `EXTRACTION.wav` | Espresso extraction sound – [Pixabay](https://pixabay.com/sound-effects/household-espresso-machine-78082/) |
+| `TAMP.wav` | Tamping sound – [Freesound](https://freesound.org/people/sokworks/sounds/868498/) |
+| `SPILL.wav` | Liquid spilling sound – [Freesound](https://freesound.org/people/Braleven/sounds/319418/) |
+| `PLOP.wav` | Object placement sound – [Freesound](https://freesound.org/people/davdud101/sounds/150501/) |
+| `PLACE_FILTER.wav` | Portafilter placement sound – [Freesound](https://freesound.org/search/?q=plop+bonk&f=&s=Automatic+by+relevance&si_tags=0&si_name=0&si_description=0&si_packname=0&si_collection_names=0&si_sound_id=0&si_username=0&d0=0&d1=*&ig=0&r=0&g=1&dp=0&cm=0&mm=0) |
+| `ATTACH_FILTER.wav` | Portafilter locking sound – [Freesound](https://freesound.org/people/sokworks/sounds/868470/) |
+| `BUTTON.ogg` | Button press sound – [Freesound](https://freesound.org/people/Blankened/sounds/846145/) |
+| `JAZZ.ogg` | Background jazz music – [Freesound](https://freesound.org/people/szegvari/sounds/570347/) |
 
 ### External Libraries and Addons
 
