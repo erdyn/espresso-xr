@@ -9,19 +9,45 @@ An interactive XR training simulator for using an espresso machine, developed wi
 
 **Class Group:** To be added
 
-**Video:** To be added
+**Video:** [Demo YouTube](https://youtu.be/W5ZiH01Co4g)
+
 
 ## Description of the project
 
-Espresso XR is an interactive virtual reality training experience developed using Godot. The project aims to teach users the fundamental steps involved in preparing espresso using a traditional espresso machine.
+Espresso XR is an interactive virtual reality training experience developed using Godot for the Meta Quest 3. The project aims to teach learners the fundamental steps involved in preparing espresso using a traditional espresso machine.
 
-Learners will interact with virtual coffee-making equipment to practise the preparation process, including dosing, tamping, attaching the portafilter and extracting espresso.
+Learners interact with virtual coffee-making equipment using hand tracking and natural hand gestures. They are guided through the process of grinding coffee beans, tamping the coffee grounds, locking the portafilter into the machine, positioning the cup and extracting espresso.
 
-The experience will aim to provide step-by-step guidance and feedback to help learners understand and remember the correct procedure.
+The experience provides step-by-step instructions, a progress checklist, visual hints and educational feedback to help learners understand both the correct procedure and the purpose behind each step. Incorrect interactions provide feedback to guide the learner towards the correct action.
+
+Animations, spatial sound effects, particle effects and background music are used to create an engaging and immersive coffee-making environment. Once an espresso has been prepared, the learner can empty the cup and remove the used coffee grounds to repeat the process.
 
 ## Instructions for use
 
-*To be completed during development.*
+The experience is designed for the Meta Quest 3 using hand tracking, without the need for physical controllers. All interactions are performed using the right hand.
+
+### Hand Gestures
+
+- **Fist:** Close your hand around the portafilter or tamper to pick it up.
+- **Open hand:** Release the fist gesture to let go of the equipment.
+- **Index pinch:** Pinch your index finger and thumb together around the cup handle to pick up the cup. Release the pinch to let go.
+- **Button press:** Use your index finger to touch the buttons on the espresso machine.
+
+### Preparing an Espresso
+
+1. **Grinding:** Pick up the empty portafilter and place it into the grinder holder. Press the grind button and wait for the grinding process to finish.
+2. **Tamping:** Remove the portafilter from the grinder. Pick up the tamper and position it above the coffee grounds to compress them.
+3. **Locking:** Pick up the portafilter and position it underneath the group head. The portafilter will automatically rotate and lock into place.
+4. **Positioning the cup:** Pick up the espresso cup using the pinch gesture and place it underneath the group head.
+5. **Extraction:** Press the extraction button and wait for the espresso to pour into the cup.
+
+Throughout the experience, follow the on-screen instructions and progress checklist. Feedback is provided when an incorrect action is attempted or a preparation step is completed.
+
+### Preparing Another Espresso
+
+- Pick up the cup and turn it upside down to empty it.
+- Remove the portafilter, turn it upside down and shake it to remove the used coffee grounds.
+- Once both items have been emptied, the preparation process can be repeated.
 
 ## How it works
 
