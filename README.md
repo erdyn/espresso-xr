@@ -26,11 +26,10 @@ Animations, spatial sound effects, particle effects and background music are use
 
 <p align="center">
   <img width="450" alt="Espresso preparation checklist during development" src="https://github.com/user-attachments/assets/6ee8ebd7-9e77-42d2-8a52-971151b54e79" />
- />
 </p>
 
 <p align="center">
-  <em>Development of the espresso preparation checklist instructions and equipment pieces.</em>
+  <em>Development of the espresso preparation checklist and equipment.</em>
 </p>
 
 ## Instructions for use
