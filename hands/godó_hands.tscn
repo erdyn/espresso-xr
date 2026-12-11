@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://gfkxvnlax46e" path="res://hands/tamper.gd" id="8_a0joh"]
 [ext_resource type="Script" uid="uid://muj58x3jqroj" path="res://addons/hand_pose_detector/hand_pose_detector.gd" id="8_osuj2"]
 [ext_resource type="AudioStream" uid="uid://kfmpw1e6107x" path="res://assets/audios/EXTRACTION.wav" id="8_q0m23"]
+[ext_resource type="AudioStream" uid="uid://bb5bbncdeixlu" path="res://assets/audios/ATTACH_FILTER.wav" id="9_t6xwo"]
 [ext_resource type="Resource" uid="uid://ckjd0xa2a240p" path="res://addons/hand_pose_detector/poses/standard_pose_set.tres" id="9_x7nt5"]
 [ext_resource type="FontFile" uid="uid://bt6meexndyuil" path="res://examples_dd3d/Roboto-Bold.ttf" id="10_7x46j"]
 [ext_resource type="Script" uid="uid://dpaxavii2yjty" path="res://hands/grinder_hint.gd" id="10_180pi"]
@@ -24,6 +25,7 @@
 [ext_resource type="Script" uid="uid://by434t17106ou" path="res://addons/hand_pose_detector/hand_pose_action.gd" id="11_cvdvv"]
 [ext_resource type="Script" uid="uid://bjorvbjrctpl6" path="res://hands/ExtractEspressoButton.gd" id="11_q0m23"]
 [ext_resource type="Script" uid="uid://ekbqoqfaf73f" path="res://hands/instructions_label.gd" id="11_rno2n"]
+[ext_resource type="AudioStream" uid="uid://bqi0nstvx61x" path="res://assets/audios/PLACE_FILTER.wav" id="12_2owdy"]
 [ext_resource type="Script" uid="uid://be8rw17eqeeg4" path="res://hands/cup.gd" id="12_x7nt5"]
 [ext_resource type="AudioStream" uid="uid://bod5rx7v7b8d4" path="res://assets/audios/BUTTON.ogg" id="13_3rofq"]
 [ext_resource type="Script" uid="uid://cmyxeshkakwd8" path="res://addons/hand_pose_detector/hand_pose_action_map.gd" id="13_da44y"]
@@ -400,6 +402,10 @@ speed_scale = 0.4
 process_material = SubResource("ParticleProcessMaterial_q0m23")
 draw_pass_1 = SubResource("SphereMesh_q0m23")
 
+[node name="AttachPortafilterSound" type="AudioStreamPlayer3D" parent="content/EspressoMachine2/GroupHead" unique_id=1630164821]
+stream = ExtResource("9_t6xwo")
+pitch_scale = 0.9
+
 [node name="PortalifterHead" type="CSGCylinder3D" parent="content/EspressoMachine2" unique_id=2078166120]
 transform = Transform3D(0.9998983, -0.013773173, 0.0036868902, 0.013789691, 0.9998947, -0.004491957, -0.0036246208, 0.0045423517, 0.99998313, 0.22840714, 0.103002906, 0.30077726)
 visible = false
@@ -437,6 +443,11 @@ font_size = 70
 horizontal_alignment = 1
 script = ExtResource("10_180pi")
 portafilter = NodePath("../../../../PortalifterHead")
+
+[node name="PlacePortafilterSound" type="AudioStreamPlayer3D" parent="content/EspressoMachine2/Grinder/portalifterHolder" unique_id=747066225]
+stream = ExtResource("12_2owdy")
+volume_db = -5.0
+max_db = 1.0
 
 [node name="portalifterHolderSpace" type="CSGBox3D" parent="content/EspressoMachine2/Grinder" unique_id=1792221943]
 transform = Transform3D(1, 0, 9.313226e-10, 7.867129e-11, 1.0000001, 0, -4.917383e-07, -5.820766e-11, 0.99999994, 0.0071673393, -0.18446279, -0.035057425)

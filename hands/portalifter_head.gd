@@ -10,6 +10,8 @@ extends CSGCylinder3D
 @onready var tamped_grinds = $TampedGrinds
 @onready var progress = $"../EspressoInstructions"
 @onready var empty_plop_sound: AudioStreamPlayer3D = $EmptySound
+@onready var lock_in_sound: AudioStreamPlayer3D = $"../EspressoMachine2/GroupHead/AttachPortafilterSound"
+@onready var place_filter_sound: AudioStreamPlayer3D = $"../EspressoMachine2/Grinder/portalifterHolder/PlacePortafilterSound"
 
 enum CoffeeState {
 	EMPTY,
@@ -118,13 +120,14 @@ func lock_portafilter() -> void:
 	position_portafilter_to_lock()
 	await get_tree().create_timer(0.4).timeout
 	
+	lock_in_sound.play()
 	var lock_angle_tween = create_tween()
 	
 	lock_angle_tween.tween_property(
 		self,
 		"global_rotation_degrees:y",
 		global_rotation_degrees.y + 45.0,
-		0.7
+		0.9
 	)
 	
 	await lock_angle_tween.finished
@@ -158,6 +161,7 @@ func _on_grind_area_area_entered(_area: Area3D) -> void:
 
 	if is_filter_empty():
 		grabbed = false
+		place_filter_sound.play()
 		global_position = grind_position.global_position
 		global_rotation_degrees = grind_position.global_rotation_degrees
 

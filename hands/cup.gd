@@ -29,9 +29,9 @@ func _process(_delta: float) -> void:
 		global_transform = hand.global_transform * grab_offset
 
 	# Dot product: cup's upward direction aligns with the world's upward direction.
-	# -0.7: if cup is tilted <= 135°
+	# -0.5: if cup is tilted
 	if contains_coffee:
-		if global_transform.basis.y.normalized().dot(Vector3.UP) < -0.7:
+		if global_transform.basis.y.normalized().dot(Vector3.UP) < -0.5:
 			empty_cup()
 
 func _on_pose_started(p_name: String) -> void:
