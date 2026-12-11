@@ -7,7 +7,7 @@ An interactive XR training simulator for using an espresso machine, developed wi
 
 **Student Number:** C23389191
 
-**Class Group:** Games Engines
+**Class Group:** TU856/4 General Computer Science. Games Engines
 
 **Video:**
 
@@ -23,6 +23,15 @@ Learners interact with virtual coffee-making equipment using hand tracking and n
 The experience provides step-by-step instructions, a progress checklist, visual hints and educational feedback to help learners understand both the correct procedure and the purpose behind each step. Incorrect interactions provide feedback to guide the learner towards the correct action.
 
 Animations, spatial sound effects, particle effects and background music are used to create an engaging and immersive coffee-making environment. Once an espresso has been prepared, the learner can empty the cup and remove the used coffee grounds to repeat the process.
+
+<p align="center">
+  <img width="450" alt="Espresso preparation checklist during development" src="https://github.com/user-attachments/assets/6ee8ebd7-9e77-42d2-8a52-971151b54e79" />
+ />
+</p>
+
+<p align="center">
+  <em>Development of the espresso preparation checklist instructions and equipment pieces.</em>
+</p>
 
 ## Instructions for use
 
@@ -151,7 +160,7 @@ Once the cup and portafilter have been emptied, the progress checklist resets, a
 | `TAMP.wav` | Tamping sound – [Freesound](https://freesound.org/people/sokworks/sounds/868498/) |
 | `SPILL.wav` | Liquid spilling sound – [Freesound](https://freesound.org/people/Braleven/sounds/319418/) |
 | `PLOP.wav` | Object placement sound – [Freesound](https://freesound.org/people/davdud101/sounds/150501/) |
-| `PLACE_FILTER.wav` | Portafilter placement sound – [Freesound](https://freesound.org/search/?q=plop+bonk&f=&s=Automatic+by+relevance&si_tags=0&si_name=0&si_description=0&si_packname=0&si_collection_names=0&si_sound_id=0&si_username=0&d0=0&d1=*&ig=0&r=0&g=1&dp=0&cm=0&mm=0) |
+| `PLACE_FILTER.wav` | Portafilter placement sound – [Freesound](https://freesound.org/people/Squirrel_404/sounds/664624/) |
 | `ATTACH_FILTER.wav` | Portafilter locking sound – [Freesound](https://freesound.org/people/sokworks/sounds/868470/) |
 | `BUTTON.ogg` | Button press sound – [Freesound](https://freesound.org/people/Blankened/sounds/846145/) |
 | `JAZZ.ogg` | Background jazz music – [Freesound](https://freesound.org/people/szegvari/sounds/570347/) |
@@ -198,6 +207,7 @@ The following lecture resources provided by Bryan Duggan were consulted during d
 ### Audio Assets
 
 - [Audio, adding sound effects- Godot Docs](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer3d.html)
+- All external audio assets are credited individually in the Audio Assets table above.
 
 ### AI-Assisted Development
 
@@ -231,6 +241,10 @@ Throughout this assignment, I developed a much stronger understanding of Godot, 
 - **Movement and velocity:** Used changes in position over time to calculate movement speed and detect the shaking motion required to remove used coffee grounds.
 - **Gravity and particle physics:** Learned how gravity, initial velocity, emission direction, spread and particle collisions can be configured to simulate a convincing stream of espresso.
 
+### Audio
+
+I learned how to implement spatial and non-spatial audio, adjust volume using the logarithmic decibel (dB) scale and convert audio files into Godot-compatible formats. I developed an understanding of the differences between uncompressed WAV files, which are suitable for short, high-quality sound effects, and compressed formats such as OGG and MP3, which offer greater storage efficiency. I also learned how to extract and convert audio from multimedia containers such as MP4 into supported audio formats.
+
 ### Godot Nodes and Engine Features
 
 | Node / Feature | What I learned |
@@ -242,7 +256,7 @@ Throughout this assignment, I developed a much stronger understanding of Godot, 
 | Collision layers and masks | Controlling which objects detect one another and preventing unintended interactions. |
 | `Marker3D` | Defining precise target positions and orientations for automatic object placement and animations. |
 | `GPUParticles3D` | Configuring particle emission, gravity, velocity, direction and appearance. |
-| `GPUParticlesCollisionBox3D` | Detecting particle collisions to prevent the espresso stream from visibly passing through the cup. |
+| `GPUParticlesCollisionBox3D` | Configuring particle collisions to prevent the espresso stream from visibly passing through the cup. |
 | `Label3D` | Creating readable instructions, warnings and progress indicators within a 3D environment. |
 | `AudioStreamPlayer3D` | Implementing spatial audio and configuring volume, distance attenuation and playback. |
 | `AudioStreamPlayer` | Implementing continuous, non-spatial background music. |
@@ -251,7 +265,27 @@ Throughout this assignment, I developed a much stronger understanding of Godot, 
 
 Collision detection was one of the areas in which I gained the most understanding. I learned the distinction between physical collision and overlap detection, how collision shapes relate to their parent nodes, and how collision layers, masks and signals can be used to control interactions between specific objects.
 
-I also gained practical experience in deploying and debugging applications on the Meta Quest 3, using ADB and interpreting device logs to troubleshoot problems.
+### Git and Version Control
+
+Throughout development, I improved my understanding of Git and GitHub and the importance of incremental development. I developed the habit of implementing a feature, testing it on the headset and committing the changes once I was satisfied that the functionality worked. This allowed me to maintain a history of working versions and made it easier to isolate problems introduced by subsequent changes.
+
+I also encountered difficulties with nested Git repositories early in development, which caused confusion regarding tracked files, repository structure and remote repositories. I learned how to resolve these issues by cloning the project into a clean directory and using Git commands to inspect changes and restore the project to a previous working state.
+
+This gave me practical experience with commands such as `git status`, `git diff`, `git stash`, `git reset`, `git restore` and `git clone`. It also taught me the importance of checking which files are being staged before committing and understanding the consequences of resetting or restoring changes.
+
+### Development Challenges
+
+One challenge I encountered towards the end of development was attempting to introduce left-hand interactions. My existing object interaction scripts were designed around a single hand reference, which was used for gesture detection, collision validation and calculating object transformations. Supporting both hands would have required restructuring the interaction logic to dynamically identify and track which hand was interacting with each object. This taught me the importance of considering extensibility when designing software, even when the initial requirements are relatively simple. I decided to retain right-hand-only interactions to maintain the reliability of the experience.
+
+Another challenge I encountered early in development was understanding how CSG nodes differ from traditional mesh instances. Initially, I attempted to extract and use only the generated mesh from my CSG models, but struggled to integrate this approach successfully. Instead, I adapted my implementation to use the complete CSG nodes as interactive objects, attaching scripts and collision areas directly to them. This improved my understanding of Godot's node-based architecture, scene composition and the relationship between visual geometry, collision detection and object behaviour.
+
+### XR Deployment and Debugging
+
+I gained practical experience in configuring, exporting and deploying applications to the Meta Quest 3. This involved configuring the Android SDK and Java development environment, troubleshooting build and deployment errors, and using ADB to communicate with the headset and interpret device logs.
+
+I also learned the importance of regularly testing on the target hardware, as certain issues involving hand tracking, object placement, audio and rendering were difficult to identify through the Godot editor alone.
+
+### Designing for the Learner
 
 Finally, I learned the importance of designing around the learner. An interaction can be technically correct but unnecessarily difficult to perform in XR. Features such as automatic object placement, smooth animations and corrective feedback helped me understand how technical design decisions can directly improve the usability and educational value of an experience.
 
