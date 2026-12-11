@@ -9,7 +9,9 @@ An interactive XR training simulator for using an espresso machine, developed wi
 
 **Class Group:** To be added
 
-**Video:** [Demo YouTube](https://youtu.be/W5ZiH01Co4g)
+**Video:**
+
+[![Espresso XR Demo](https://img.youtube.com/vi/W5ZiH01Co4g/0.jpg)](https://www.youtube.com/watch?v=W5ZiH01Co4g)
 
 
 ## Description of the project
@@ -51,7 +53,59 @@ Throughout the experience, follow the on-screen instructions and progress checkl
 
 ## How it works
 
-*To be completed during development.*
+### Hand Tracking and Object Interaction
+
+The project uses the Godó Hands starter project as a foundation for hand tracking and gesture detection on the Meta Quest 3.
+
+Custom GDScript scripts were developed to allow the learner to grab, move and release equipment. Collision areas detect when the learner's fingertips are in contact with an object, while hand pose signals determine whether the correct gesture is being performed.
+
+When an object is grabbed, its position and rotation relative to the hand are stored using transforms. This allows the object to follow the learner's hand while maintaining its original grabbing position and orientation.
+
+### Espresso Preparation and State Management
+
+The portafilter uses an enumeration to represent the different stages of coffee preparation:
+
+- `EMPTY` – Ready to receive coffee grounds.
+- `GROUND` – Contains loose coffee grounds.
+- `TAMPED` – Contains compressed coffee grounds.
+- `LOCKED` – Secured in the espresso machine.
+- `EXTRACTED` – Contains used coffee grounds.
+
+These states are checked before allowing certain interactions, ensuring that the learner follows the correct preparation process. Boolean variables are also used to track object placement, grabbing and whether an action is currently in progress.
+
+### Collision Detection and Object Placement
+
+Godot's `Area3D` and `CollisionShape3D` nodes are used to detect interactions between the equipment. `Marker3D` nodes define precise positions and orientations for equipment placement.
+
+This allows objects to automatically snap into the correct positions, simplifying interactions that would otherwise require very precise hand movements in virtual reality.
+
+### Animations and Particle Effects
+
+Godot tweens are used to create smooth animations for tamping the coffee grounds, rotating the portafilter into its locked position and animating instructional labels.
+
+GPU particles simulate espresso pouring from the machine. Particle collision detection prevents the espresso particles from continuing through the cup.
+
+Different visual representations of the coffee grounds are displayed depending on the current state of the portafilter.
+
+### Instructions and Learning Feedback
+
+A dynamic progress checklist updates as the learner completes each preparation step. Contextual instructions, warnings and educational messages are displayed using `Label3D` nodes.
+
+Timers control how long messages remain visible, while a message identification system prevents older timers from prematurely hiding newer instructions.
+
+### Audio
+
+Spatial audio is implemented using `AudioStreamPlayer3D` nodes to provide sound effects for grinding, tamping, locking the portafilter and extracting espresso.
+
+A separate `AudioStreamPlayer` provides continuous background jazz music. Sound effects are synchronised with animations and interactions to make the experience more immersive and responsive.
+
+### Resetting the Experience
+
+Vector mathematics is used to determine whether the cup or portafilter is being held upside down. The dot product between the object's local upward direction and the world's upward direction determines its tilt.
+
+The movement speed of the portafilter is also calculated to detect a shaking motion when removing used coffee grounds.
+
+Once the cup and portafilter have been emptied, the progress checklist resets, allowing the learner to repeat the preparation process without restarting the application.
 
 ## List of classes/assets in the project
 
