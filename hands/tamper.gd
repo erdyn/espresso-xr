@@ -6,7 +6,7 @@ extends CSGCylinder3D
 @onready var tamp_position: Marker3D = $"../PortalifterHead/Marker3D"
 @onready var portafilter = $"../PortalifterHead"
 @onready var instruction = $"../../XROrigin3D/XRCamera3D/InstructionsLabel"
-
+@onready var progress = $"../EspressoInstructions"
 
 var grabbed: bool = false
 var grab_offset: Transform3D
@@ -20,6 +20,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if busy:
+		return
+
 	if grabbed:
 		global_transform = hand.global_transform * grab_offset
 
@@ -43,6 +46,7 @@ func tamp() -> void:
 	busy = true
 	portafilter.busy = true
 	grabbed = false
+	instruction.show_instruction("Compressing the coffee grounds...")
 
 	var press_position = tamp_position.global_position
 	var raised_position = press_position + Vector3(0, 0.03, 0)
@@ -79,19 +83,32 @@ func tamp() -> void:
 
 	busy = false
 	portafilter.busy = false
+	progress.complete_step(1)
+	instruction.show_instruction(
+		"Tamping creates an even coffee bed,\nhelping water flow evenly through\nthe grounds.\n\nInsert the portafilter into the group head.",
+		8.0
+	)
 
 # User puts tamper on portafilter head
 func _on_tamp_area_area_entered(area: Area3D) -> void:
-	if busy:
+	if busy or not grabbed:
 		return
 
-	if not grabbed:
+	if portafilter.busy:
+		instruction.show_instruction("Wait for the current action to finish")
 		return
-	
-	# If coffee grinds are on portafilter
+
 	if portafilter.is_ground():
 		tamp()
+
 	elif portafilter.is_tamped():
-		instruction.show_instruction("Already tamped. Extract coffee")
+		instruction.show_instruction("Already tamped. Insert the portafilter into the group head")
+
+	elif portafilter.is_locked():
+		instruction.show_instruction("The portafilter is already locked")
+
+	elif portafilter.is_extracted():
+		instruction.show_instruction("These coffee grounds have already been used")
+
 	else:
 		instruction.show_instruction("Add coffee grounds before tamping")

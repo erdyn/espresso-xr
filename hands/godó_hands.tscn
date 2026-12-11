@@ -342,7 +342,7 @@ visible = false
 text = "Godó HANDs"
 
 [node name="EspressoMachine2" type="CSGBox3D" parent="content" unique_id=102382183]
-transform = Transform3D(0.34289262, 0, 0, 0, 0.36567876, 0, 0, 0, 0.34285533, 0.750059, 0.19049072, 0.07754484)
+transform = Transform3D(0.34289262, 0, 0, 0, 0.36567876, 0, 0, 0, 0.34285533, 0.6836699, 0.19049072, -0.3461655)
 size = Vector3(1, 1.3809814, 1)
 material = SubResource("StandardMaterial3D_bnl8a")
 
@@ -412,7 +412,7 @@ transform = Transform3D(1, 0, 0, 0, 0.253, 0, 0, 0, 1, 0, 0.11473706, 0)
 shape = SubResource("CylinderShape3D_fa415")
 
 [node name="LockPosition" type="Marker3D" parent="content/EspressoMachine2" unique_id=824482529]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24214888, 0.097347856, 0.29833794)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24214888, 0.10821313, 0.298338)
 
 [node name="Grinder" type="CSGBox3D" parent="content/EspressoMachine2" unique_id=902485020]
 transform = Transform3D(0.9999543, 0, 0.009575517, -4.111561e-06, 0.9999999, 0.00042936293, -0.009575516, -0.0004293827, 0.99995416, -0.27753758, 0.2453872, 0.23133826)
@@ -585,7 +585,7 @@ autowrap_mode = 3
 script = ExtResource("15_da44y")
 
 [node name="Cup" type="CSGSphere3D" parent="content" unique_id=602601495 node_paths=PackedStringArray("hand_detector", "hand")]
-transform = Transform3D(0.021860223, 0, -0.12281084, 0, 0.12684496, 0, 0.117170416, 0, 0.022912547, 0.8333434, 0.05058542, 0.16079047)
+transform = Transform3D(0.021860223, 0, -0.12281084, 0, 0.12684496, 0, 0.117170416, 0, 0.022912547, 0.21891785, 0.05058542, -0.404384)
 script = ExtResource("12_x7nt5")
 hand_detector = NodePath("../../XROrigin3D/right/HandPoseDetector")
 hand = NodePath("../../XROrigin3D/right")

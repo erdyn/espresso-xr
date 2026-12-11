@@ -37,7 +37,9 @@ func _on_grind_coffee_value_changed(new_value: bool) -> void:
 	progress.complete_step(0)
 
 	instruction.show_instruction(
-		"Grinding increases the coffee's surface area for better flavour extraction. Tamp the grounds next."
+		"Grinding increases the coffee's surface area for better\n
+		flavour extraction. Tamp the grounds next.",
+		8.0
 	)
 
 	print("Grinding completed")

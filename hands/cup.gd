@@ -7,35 +7,61 @@ extends CSGSphere3D
 @onready var handle_grab_area: Area3D = $Handle/handleGrapArea
 @onready var cup_position: Marker3D = $"../EspressoMachine2/CupPosition"
 @onready var coffee_liquid = $coffeeLiquid
+@onready var progress = $"../EspressoInstructions"
+@onready var instruction = $"../../XROrigin3D/XRCamera3D/InstructionsLabel"
 
 var contains_coffee: bool = false
 
 var grabbed: bool = false
 var grab_offset: Transform3D
-var in_position: bool = true
+var in_position: bool = false
 var busy: bool = false
+
 
 func _ready() -> void:
 	hand_detector.connect("pose_started", _on_pose_started)
 	hand_detector.connect("pose_ended", _on_pose_ended)
 	coffee_liquid.hide()
-	
+
+
 func _process(_delta: float) -> void:
 	if grabbed:
 		global_transform = hand.global_transform * grab_offset
 
+
 func _on_pose_started(p_name: String) -> void:
-	if busy:
+	if grabbed:
 		return
-	
-	if p_name.to_lower() == "index pinch" and not grabbed:
-		for area in handle_grab_area.get_overlapping_areas():
-			if area.is_in_group("finger_tip") and hand.is_ancestor_of(area):
-				grab_offset = hand.global_transform.affine_inverse() * global_transform
-				grabbed = true
-				in_position = false
-				print("Cup grabbed")
-				break
+
+	for area in handle_grab_area.get_overlapping_areas():
+		if area.is_in_group("finger_tip") and hand.is_ancestor_of(area):
+
+			# Correct an incorrect grabbing gesture
+			if p_name.to_lower() == "fist":
+				instruction.show_instruction("Use a pinch gesture to pick up the cup")
+				return
+
+			if p_name.to_lower() != "index pinch":
+				return
+
+			# Prevent pickup during extraction
+			if busy:
+				instruction.show_instruction("Wait until extraction is complete")
+				return
+
+			grab_offset = hand.global_transform.affine_inverse() * global_transform
+			grabbed = true
+			in_position = false
+
+			if not contains_coffee:
+				progress.uncomplete_step(3)
+				instruction.show_instruction("Place the cup underneath the group head")
+			else:
+				instruction.show_instruction("Enjoy your espresso!")
+
+			print("Cup grabbed")
+			break
+
 
 func _on_pose_ended(p_name: String) -> void:
 	if p_name.to_lower() == "index pinch":
@@ -55,7 +81,16 @@ func _on_cup_placement_area_area_entered(area: Area3D) -> void:
 	global_rotation_degrees = cup_position.global_rotation_degrees
 
 	in_position = true
+	progress.complete_step(3)
+
+	if not contains_coffee:
+		instruction.show_instruction(
+			"Cup positioned correctly!\n\nOnce the portafilter is locked, press Extract.",
+			6.0
+		)
+
 	print("Cup placed")
+
 
 func fill_cup() -> void:
 	coffee_liquid.show()
