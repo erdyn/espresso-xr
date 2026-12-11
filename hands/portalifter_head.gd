@@ -26,16 +26,28 @@ var grab_offset: Transform3D
 var busy: bool = false
 var in_grinder: bool = false
 
+var previous_position: Vector3
+var shake_threshold: float = 0.6
+
 # Detect grab with hand pose
 func _ready() -> void:
 	hand_detector.connect("pose_started", _on_pose_started)
 	hand_detector.connect("pose_ended", _on_pose_ended)
 	set_coffee_state(CoffeeState.EMPTY)
 
-# Move portafilter with grip
-func _process(_delta: float) -> void:
+# Move portafilter with grip, or empty it
+func _process(delta: float) -> void:
 	if grabbed:
 		global_transform = hand.global_transform * grab_offset
+
+		var movement_speed = global_position.distance_to(previous_position) / delta
+		previous_position = global_position
+
+		if is_extracted():
+			var upside_down = global_transform.basis.y.normalized().dot(Vector3.UP) < -0.7
+
+			if upside_down and movement_speed > shake_threshold:
+				empty_portafilter()
 
 # Grab with fist pose
 func _on_pose_started(p_name: String) -> void:
@@ -52,6 +64,7 @@ func _on_pose_started(p_name: String) -> void:
 				return
 			grab_offset = hand.global_transform.affine_inverse() * global_transform
 			grabbed = true
+			previous_position = global_position
 			in_grinder = false
 			
 			show_next_instruction()
@@ -183,7 +196,17 @@ func show_next_instruction() -> void:
 			instruction.show_instruction("Insert the portafilter underneath the group head")
 
 		CoffeeState.LOCKED:
-			instruction.show_instruction("Position the cup and press Extract")
+			instruction.show_instruction("Position the cup on the drip tray and press Extract")
 
 		CoffeeState.EXTRACTED:
 			instruction.show_instruction("Remove the used coffee grounds")
+			
+
+func empty_portafilter() -> void:
+	set_filter_empty()
+
+	instruction.show_instruction(
+		"Used coffee grounds removed!",
+		5.0
+	)
+	progress.check_reset()

@@ -25,7 +25,7 @@ func _on_extract_espresso_value_changed(new_value: bool) -> void:
 	# Check cup placement
 	if not cup.in_position or cup.grabbed:
 		instruction.show_instruction(
-			"Place the cup underneath the group head"
+			"Place the cup underneath the group head\non the drip tray"
 		)
 		return
 
@@ -65,7 +65,7 @@ func _on_extract_espresso_value_changed(new_value: bool) -> void:
 
 	# Educational feedback and completion
 	instruction.show_instruction(
-		"Espresso successfully prepared!\n\nPressurised hot water extracts flavour and oils\nfrom the coffee grounds.\n\nPinch the cup handle to collect your espresso.",
+		"Espresso successfully prepared!\n\nTo start again, turn the cup upside down\nand shake the used grounds out of the inverted portafilter.",
 		12.0
 	)
 

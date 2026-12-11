@@ -28,6 +28,11 @@ func _process(_delta: float) -> void:
 	if grabbed:
 		global_transform = hand.global_transform * grab_offset
 
+	# Dot product: cup's upward direction aligns with the world's upward direction.
+	# -0.7: if cup is tilted <= 135°
+	if contains_coffee:
+		if global_transform.basis.y.normalized().dot(Vector3.UP) < -0.7:
+			empty_cup()
 
 func _on_pose_started(p_name: String) -> void:
 	if grabbed:
@@ -95,3 +100,11 @@ func _on_cup_placement_area_area_entered(area: Area3D) -> void:
 func fill_cup() -> void:
 	coffee_liquid.show()
 	contains_coffee = true
+	
+func empty_cup() -> void:
+	coffee_liquid.hide()
+	contains_coffee = false
+
+	instruction.show_instruction("Cup emptied")
+
+	progress.check_reset()
