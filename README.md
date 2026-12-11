@@ -205,11 +205,55 @@ Minimal ChatGPT and Claude usage during development to assist with explaining Go
 
 ## What I am most proud of in the assignment
 
-*To be completed after development.*
+I am particularly proud of how accurately I recreated the appearance and feel of preparing espresso in virtual reality. I enjoyed experimenting with CSG shapes and combining simple geometric primitives in creative ways to produce realistic-looking equipment, without relying on externally sourced 3D models.
+
+I am also proud of the animations and interactions throughout the experience, particularly the tamping animation, the rotation of the portafilter into its locked position and the ability to empty the cup by tilting it. Using tweens and predefined placement markers allowed me to create smooth, precise interactions without requiring the learner to perform every movement perfectly. This was an intentional design decision to make the experience more accessible whilst maintaining the accuracy of the preparation process.
+
+Another aspect I am proud of is the structure of my code. I aimed to follow object-oriented programming principles by separating responsibilities between the different equipment scripts. Centralising the coffee preparation states within the portafilter script allowed other objects to query and update its state without maintaining duplicate variables or validation logic. This helped make the code more maintainable and reduced the risk of inconsistent states.
+
+Finally, I am proud of the corrective instructions and educational feedback. Rather than simply preventing incorrect actions, the experience explains what the learner should do next and provides information about the purpose of each preparation step. Combined with the animations, spatial audio and visual feedback, I feel this creates an engaging and satisfying learning experience.
 
 ## What I learned
 
-*To be completed after development.*
+Throughout this assignment, I developed a much stronger understanding of Godot, XR development and the application of programming and mathematical concepts within an interactive 3D environment.
+
+### Programming and Software Design
+
+- **Object-oriented programming:** Improved my understanding of inheritance, encapsulation, separation of concerns and modularity. I learned how to organise individual objects into scripts with distinct responsibilities, whilst allowing different instances to communicate and interact through functions and signals.
+- **State management:** Learned how to use enumerations to represent distinct stages of a process, centralise state-related logic and avoid unnecessary duplication or conflicting states.
+- **Signals:** Developed a better understanding of event-driven programming and how signals allow nodes to respond to gestures, collisions and button interactions without continuously checking for every event.
+- **Asynchronous execution:** Learned how to use `await` to sequence animations, timers and audio playback without blocking the rest of the experience.
+
+### Mathematics and Physics
+
+- **Transformations:** Developed a stronger understanding of local and global coordinate systems, transformation matrices, relative positions and rotations. I applied inverse transforms to maintain an object's position and orientation relative to the learner's hand when grabbed.
+- **Vectors:** Learned how vector operations can solve practical interaction problems. In particular, I used normalised vectors and dot products to determine whether objects were sufficiently tilted or inverted.
+- **Movement and velocity:** Used changes in position over time to calculate movement speed and detect the shaking motion required to remove used coffee grounds.
+- **Gravity and particle physics:** Learned how gravity, initial velocity, emission direction, spread and particle collisions can be configured to simulate a convincing stream of espresso.
+
+### Godot Nodes and Engine Features
+
+| Node / Feature | What I learned |
+|---|---|
+| `Node3D` | Working with positions, rotations, transforms and parent-child relationships in 3D space. |
+| `CSGBox3D`, `CSGCylinder3D`, `CSGSphere3D` and `CSGTorus3D` | Combining geometric primitives through constructive solid geometry to create detailed models. |
+| `Area3D` | Detecting overlapping objects and triggering contextual interactions through signals. |
+| `CollisionShape3D` | Defining the physical boundaries used for collision and overlap detection. |
+| Collision layers and masks | Controlling which objects detect one another and preventing unintended interactions. |
+| `Marker3D` | Defining precise target positions and orientations for automatic object placement and animations. |
+| `GPUParticles3D` | Configuring particle emission, gravity, velocity, direction and appearance. |
+| `GPUParticlesCollisionBox3D` | Detecting particle collisions to prevent the espresso stream from visibly passing through the cup. |
+| `Label3D` | Creating readable instructions, warnings and progress indicators within a 3D environment. |
+| `AudioStreamPlayer3D` | Implementing spatial audio and configuring volume, distance attenuation and playback. |
+| `AudioStreamPlayer` | Implementing continuous, non-spatial background music. |
+| `Tween` | Interpolating properties over time and using easing functions to create smooth, natural-looking animations. |
+| Timers | Coordinating interactions, animation sequences and the duration of instructional messages. |
+
+Collision detection was one of the areas in which I gained the most understanding. I learned the distinction between physical collision and overlap detection, how collision shapes relate to their parent nodes, and how collision layers, masks and signals can be used to control interactions between specific objects.
+
+I also gained practical experience in deploying and debugging applications on the Meta Quest 3, using ADB and interpreting device logs to troubleshoot problems.
+
+Finally, I learned the importance of designing around the learner. An interaction can be technically correct but unnecessarily difficult to perform in XR. Features such as automatic object placement, smooth animations and corrective feedback helped me understand how technical design decisions can directly improve the usability and educational value of an experience.
 
 ---
 
