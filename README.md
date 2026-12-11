@@ -9,7 +9,7 @@ An interactive XR training simulator for using an espresso machine, developed wi
 
 **Class Group:** To be added
 
-**Video:** To be added
+**Video:** [To be added](https://youtu.be/W5ZiH01Co4g)
 
 
 ## Description of the project
