@@ -7,7 +7,7 @@ extends CSGCylinder3D
 @onready var portafilter = $"../PortalifterHead"
 @onready var instruction = $"../../XROrigin3D/XRCamera3D/InstructionsLabel"
 @onready var progress = $"../EspressoInstructions"
-
+@onready var tamp_sound: AudioStreamPlayer3D = $TampSound
 var grabbed: bool = false
 var grab_offset: Transform3D
 var busy: bool = false
@@ -70,7 +70,7 @@ func tamp() -> void:
 	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 	await press_tween.finished
-
+	tamp_sound.play()
 	portafilter.set_tamped()
 
 	# Lift the tamper after compression

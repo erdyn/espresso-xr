@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://yy16rpwuvkb"]
 
+[ext_resource type="AudioStream" uid="uid://c4i02t0xpbtc6" path="res://assets/audios/JAZZ.ogg" id="1_3gry1"]
 [ext_resource type="PackedScene" uid="uid://2i1nqhynnlm0" path="res://hands/button.tscn" id="1_246bf"]
 [ext_resource type="PackedScene" uid="uid://cf4fvq6d5wdue" path="res://hands/label.tscn" id="2_2of5o"]
 [ext_resource type="Script" uid="uid://dpam5xwxbmwcv" path="res://hands/recieve_signals.gd" id="3_a0joh"]
@@ -28,6 +29,7 @@
 [ext_resource type="PackedScene" uid="uid://dbs8uvn01ach8" path="res://addons/hand_pose_detector/hands/LeftHandHumanoid.gltf" id="14_180pi"]
 [ext_resource type="PackedScene" uid="uid://cend6ikv2su2t" path="res://hands/tip.tscn" id="15_3gry1"]
 [ext_resource type="Script" uid="uid://cagum6t04q4rd" path="res://hands/espresso_instructions.gd" id="15_da44y"]
+[ext_resource type="AudioStream" uid="uid://cxjmgpwgjrxq6" path="res://assets/audios/TAMP.wav" id="16_f4vkd"]
 [ext_resource type="PackedScene" uid="uid://djwjeo1w1sydx" path="res://addons/hand_pose_detector/hands/RightHandHumanoid.gltf" id="16_n6pw6"]
 [ext_resource type="PackedScene" uid="uid://df5hynbooj1uj" path="res://addons/hand_pose_detector/hand_pose_detector.tscn" id="17_f4vkd"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="18_njldn"]
@@ -270,6 +272,9 @@ ambient_light_color = Color(1, 1, 1, 1)
 
 [node name="content" type="Node3D" parent="." unique_id=351446812]
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="content" unique_id=1727792791]
+volume_db = -15.0
+
 [node name="record" parent="content" unique_id=1603534657 instance=ExtResource("1_246bf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59329855, 0.38707995, -0.49527264)
 visible = false
@@ -290,8 +295,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75212944, 0.30735976, -0.49
 visible = false
 text = "PLAY"
 horizontal_alignment = 1
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="content" unique_id=1727792791]
 
 [node name="recieve_signals" type="Node" parent="content" unique_id=624172061]
 script = ExtResource("3_a0joh")
@@ -448,6 +451,7 @@ shape = SubResource("BoxShape3D_5j14c")
 
 [node name="GrindingSound" type="AudioStreamPlayer3D" parent="content/EspressoMachine2/Grinder" unique_id=1803568891]
 stream = ExtResource("7_osuj2")
+volume_db = 1.0
 max_db = -5.0
 max_distance = 5.0
 
@@ -591,6 +595,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0012975037, -0.0032874942,
 text = "Tamper"
 horizontal_alignment = 1
 
+[node name="TampSound" type="AudioStreamPlayer3D" parent="content/Tamper" unique_id=1060959033]
+stream = ExtResource("16_f4vkd")
+volume_db = 6.0
+max_db = 6.0
+attenuation_filter_cutoff_hz = 20000.0
+attenuation_filter_db = 0.0
+
 [node name="EspressoInstructions" type="Label3D" parent="content" unique_id=35588887]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5040634, 1.0432028, -1.6604552)
 text = "ESPRESSO PREPARATION
@@ -647,6 +658,11 @@ material = SubResource("StandardMaterial3D_2aowm")
 [node name="CoffeeCollision" type="GPUParticlesCollisionBox3D" parent="content/Cup" unique_id=146829964]
 transform = Transform3D(0.5031758, 0, -4.0978193e-07, 0, 0.09999909, 0, -6.7800283e-07, 0, 0.36833936, 0, -0.10394809, 0)
 cull_mask = 4293918721
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="content" unique_id=1725070194]
+stream = ExtResource("1_3gry1")
+volume_db = -10.0
+autoplay = true
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
 
